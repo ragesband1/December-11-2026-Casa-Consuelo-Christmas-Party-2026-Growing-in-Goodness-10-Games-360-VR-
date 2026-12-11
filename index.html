@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa Consuelo Christmas Party 2026 — Growing in Goodness (10 Games & 360° VR)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: '#F7F2E7',
+                        parchmentDark: '#EDE4D1',
+                        evergreen: '#183A2B',
+                        evergreenLight: '#24523D',
+                        berry: '#A62626',
+                        berryLight: '#C93434',
+                        gold: '#C89B3C',
+                        goldBright: '#F5C85B',
+                        charcoal: '#1E1D1B'
+                    },
+                    fontFamily: {
+                        display: ['Cinzel', 'serif'],
+                        serifTitle: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --parchment: #F7F2E7;
+            --evergreen: #183A2B;
+            --berry: #A62626;
+            --gold: #C89B3C;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--parchment);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(200, 155, 60, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(24, 58, 43, 0.10) 0%, transparent 50%),
+                repeating-linear-gradient(0deg, rgba(24,58,43,0.02) 0px, rgba(24,58,43,0.02) 1px, transparent 1px, transparent 28px);
+            color: #1E1D1B;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Fullscreen Interactive Lusis, Fireworks, Bubbles & Bomb Canvas */
+        #fxCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Screen Shake on Bomb Explosion */
+        @keyframes screenBombShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            15% { transform: translate(-14px, 10px) rotate(-1.2deg); }
+            30% { transform: translate(14px, -12px) rotate(1.2deg); }
+            45% { transform: translate(-10px, -8px) rotate(-0.8deg); }
+            60% { transform: translate(10px, 8px) rotate(0.8deg); }
+            75% { transform: translate(-6px, 4px) rotate(-0.4deg); }
+        }
+
+        .bomb-shake {
+            animation: screenBombShake 0.55s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Dialog Box Shatter / Explode Animation */
+        @keyframes dialogExplode {
+            0% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+                filter: brightness(1);
+            }
+            25% {
+                transform: scale(1.12) rotate(-2deg);
+                filter: brightness(2.5) drop-shadow(0 0 35px #ff5500);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.65) rotate(12deg);
+                opacity: 0;
+                filter: blur(12px) brightness(3);
+            }
+        }
+
+        .dialog-exploding {
+            animation: dialogExplode 0.42s ease-out forwards !important;
+            pointer-events: none !important;
+        }
+
+        /* Bubbling Interactive Cards & Buttons */
+        .bubble-target {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+            position: relative;
+        }
+        .bubble-target:hover {
+            transform: translateY(-4px) scale(1.015);
+            box-shadow: 0 14px 30px -8px rgba(24, 58, 43, 0.22), 0 0 0 2px rgba(200, 155, 60, 0.45);
+        }
+        .bubble-target:active {
+            transform: scale(0.97);
+        }
+
+        /* Vintage Star Collage Clip Path */
+        .star-collage {
+            clip-path: polygon(
+                50% 0%, 63% 31%, 98% 25%, 73% 52%, 88% 86%,
+                50% 68%, 12% 86%, 27% 52%, 2% 25%, 37% 31%
+            );
+        }
+
+        /* Glowing Fairy Lights */
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.8); }
+        }
+        .fairy-bulb {
+            animation: twinkle 1.6s infinite ease-in-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EDE4D1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #183A2B;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A62626;
+        }
+
+        /* Door Decorator Drop & Layer Styles */
+        .door-ornament-item {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .door-ornament-item:hover {
+            transform: scale(1.12);
+        }
+
+        /* VR Container */
+        #vrContainer canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            border-radius: 1rem;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-evergreen">
+
+    <!-- Fullscreen FX Overlay Canvas (Lusis Sparkler, Fireworks, Bubbles, Bomb Shrapnel) -->
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- Screen Flash Overlay for Bomb Explosion -->
+    <div id="bombFlash" class="fixed inset-0 bg-amber-300/80 pointer-events-none opacity-0 transition-opacity duration-300 z-[9998]"></div>
+
+    <!-- Top Festive Control Bar -->
+    <header class="sticky top-0 z-40 bg-evergreen/95 backdrop-blur-md text-parchment border-b-2 border-gold shadow-lg">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Brand / Dorm Title -->
+            <div class="flex items-center gap-3 bubble-target cursor-pointer" onclick="switchView('hub')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-goldBright via-gold to-amber-700 flex items-center justify-center text-evergreen font-display font-extrabold text-lg shadow-md">
+                    CC
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-bold text-sm sm:text-base tracking-wider text-goldBright">CASA CONSUELO</span>
+                        <span class="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-berry text-white font-bold tracking-wide">SEASON 17</span>
+                    </div>
+                    <p class="text-[11px] text-parchment/80 hidden sm:block">Growing in Goodness • 1st Runner-Up Door Legacy (2025–2026)</p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs & Audio / AI Voice Controls -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <button onclick="switchView('hub')" id="navHubBtn" class="bubble-target px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gold text-evergreen shadow">
+                    🎮 10 Games Hub
+                </button>
+                <button onclick="switchView('vr')" id="navVrBtn" class="bubble-target px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-evergreenLight text-parchment border border-gold/40 hover:border-gold">
+                    🥽 360° VR Hallway
+                </button>
+                <button onclick="openPosterModal()" class="bubble-target px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-berry text-white border border-amber-300/30">
+                    📜 Event Info & Menu
+                </button>
+
+                <!-- SFX / Lusis Sound Toggle -->
+                <button onclick="toggleAudio()" id="audioToggleBtn" class="bubble-target px-2.5 py-1.5 rounded-xl text-xs font-bold bg-parchment/10 border border-parchment/25 text-goldBright flex items-center gap-1" title="Toggle Lusis, Fireworks, Bubble & Bomb SFX">
+                    <span id="audioIcon">🔊</span> <span class="hidden md:inline">SFX ON</span>
+                </button>
+
+                <!-- AI Voice Host Toggle -->
+                <button onclick="speakRandomHostLine()" id="aiVoiceBtn" class="bubble-target px-2.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-gold text-evergreen flex items-center gap-1 shadow" title="AI Party Host Voice Announcement">
+                    <span>🎙️</span> <span class="hidden md:inline">AI Host</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 space-y-6">
+
+        <!-- Hero Banner Celebrating 1st Runner-Up 2025-2026 & Season 17 -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-evergreen via-[#1E4634] to-[#122B20] text-parchment border-2 border-gold shadow-2xl p-5 sm:p-8 bubble-target">
+            <!-- Decorative Collage Stars (Inspired by Uploaded Posters) -->
+            <div class="hidden lg:block absolute -top-6 -left-6 w-32 h-32 star-collage bg-gradient-to-tr from-blue-900 via-amber-500 to-red-600 opacity-85 pointer-events-none"></div>
+            <div class="hidden lg:block absolute -bottom-8 -right-6 w-36 h-36 star-collage bg-gradient-to-bl from-emerald-700 via-gold to-berry opacity-85 pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-8 space-y-3">
+                    <div class="inline-flex flex-wrap items-center gap-2 bg-black/30 border border-gold/40 px-3 py-1 rounded-full text-xs font-semibold text-goldBright">
+                        <span>🏆 1ST RUNNER-UP LEGACY (2025–2026)</span>
+                        <span>•</span>
+                        <span>🎄 FRIDAY, DEC 11, 2026 • 4:00 PM UNTIL LATE</span>
+                    </div>
+
+                    <h1 class="font-serifTitle text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                        Growing in <span class="text-goldBright italic">Goodness</span>
+                    </h1>
+                    <p class="text-sm sm:text-base text-parchment/90 font-medium max-w-2xl">
+                        <em>"A Year of Growing in Virtue and Loving More Deeply"</em> — Welcome to the <strong>Casa Consuelo Christmas Party 2026 (Season 17)</strong> interactive arcade! Celebrate our <strong>North Pole Express Door Decorating Competition</strong> and 2025–2026 1st Runner-Up pride across 10 festive games & a 360° VR Dorm Hallway.
+                    </p>
+
+                    <!-- Interactive FX Hints Bar -->
+                    <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200">✨ Move mouse for <b>Lusis Sparkler</b></span>
+                        <span class="px-2.5 py-1 rounded-lg bg-red-500/20 border border-red-400/40 text-red-200">🎆 Click anywhere for <b>Fireworks</b></span>
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200">🫧 Hover/Click for <b>Bubbles</b></span>
+                        <span class="px-2.5 py-1 rounded-lg bg-orange-500/25 border border-orange-400/50 text-orange-200">💣 Click outside dialogs to <b>BOMB EXPLODE!</b></span>
+                    </div>
+                </div>
+
+                <!-- Scoreboard & Prize Chest Card -->
+                <div class="lg:col-span-4 bg-parchment text-charcoal rounded-2xl p-4 sm:p-5 border-2 border-gold shadow-xl space-y-3">
+                    <div class="flex items-center justify-between border-b border-evergreen/15 pb-2">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-berry">1st Runner-Up Trophy Vault</p>
+                            <h2 class="font-display font-bold text-lg text-evergreen">Dormer Progress</h2>
+                        </div>
+                        <span class="text-3xl">🏆</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-center">
+                        <div class="bg-parchmentDark rounded-xl p-2.5">
+                            <p class="text-xs text-charcoal/70 font-semibold">Total Points</p>
+                            <p id="totalScoreDisplay" class="font-display font-extrabold text-2xl text-evergreen">0</p>
+                        </div>
+                        <div class="bg-parchmentDark rounded-xl p-2.5">
+                            <p class="text-xs text-charcoal/70 font-semibold">Games Cleared</p>
+                            <p id="gamesCompletedDisplay" class="font-display font-extrabold text-2xl text-berry">0 / 10</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="openPrizeChestModal()" class="bubble-target flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-evergreen to-evergreenLight text-goldBright font-bold text-xs shadow hover:brightness-110">
+                            🎁 1st Runner-Up Prize
+                        </button>
+                        <button onclick="switchView('vr')" class="bubble-target py-2 px-3 rounded-xl bg-gold text-evergreen font-bold text-xs shadow hover:brightness-105">
+                            🥽 Enter VR
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 1: 10 MINI-GAMES HUB -->
+        <div id="hubView" class="space-y-6">
+            <!-- Quick Filter & AI Voice Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white/80 backdrop-blur-sm border border-gold/40 rounded-2xl p-3.5 shadow-sm">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🎄</span>
+                    <div>
+                        <h2 class="font-serifTitle font-bold text-lg text-evergreen">10 Christmas Door & Casa Consuelo Challenges</h2>
+                        <p class="text-xs text-charcoal/70">Click any game card to open its interactive game dialog (remember: clicking outside detonates the dialog like a bomb!).</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="voiceSelect" class="text-xs bg-parchment border border-gold/50 rounded-xl px-2.5 py-1.5 font-semibold text-evergreen focus:outline-none">
+                        <option value="auto">🎙️ AI Voice: Auto Host</option>
+                    </select>
+                    <button onclick="speakHost('Maligayang Pasko, Casa Consuelo Season 17! Welcome to our Growing in Goodness Christmas Party and North Pole Express Door Decorating Celebration!')" class="bubble-target px-3 py-1.5 rounded-xl bg-evergreen text-parchment text-xs font-bold">
+                        ▶ Greet Dormers
+                    </button>
+                </div>
+            </div>
+
+            <!-- 10 Games Grid -->
+            <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Event Highlights & Season 17 Nominees Quick Strip -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Card 1: North Pole Express Door Competition -->
+                <div class="bubble-target bg-white/90 rounded-2xl p-5 border border-gold/50 shadow-md space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full bg-gold/20 text-evergreen font-bold text-xs">DOOR DECOR LEGACY</span>
+                        <span class="text-xl">🚪</span>
+                    </div>
+                    <h3 class="font-serifTitle font-bold text-lg text-evergreen">North Pole Express & 1st Runner-Up</h3>
+                    <p class="text-xs text-charcoal/80 leading-relaxed">
+                        Honoring our <strong>2025–2026 1st Runner-Up</strong> creative door makers and launching Season 17's <em>North Pole Express Door Decorating Competition</em>! Design your own virtual dorm door in Game #1 or inspect them in 360° VR.
+                    </p>
+                    <button onclick="launchGame(1)" class="bubble-target mt-1 w-full py-2 rounded-xl bg-evergreen text-goldBright text-xs font-bold">
+                        🎨 Decorate Dorm Door Now
+                    </button>
+                </div>
+
+                <!-- Card 2: That Holiday Spirit Beverages Menu -->
+                <div class="bubble-target bg-white/90 rounded-2xl p-5 border border-berry/40 shadow-md space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full bg-berry/15 text-berry font-bold text-xs">THAT HOLIDAY SPIRIT</span>
+                        <span class="text-xl">🍹</span>
+                    </div>
+                    <h3 class="font-serifTitle font-bold text-lg text-berry">Official Beverages Menu</h3>
+                    <p class="text-xs text-charcoal/80 leading-relaxed">
+                        <strong>18+ Blue Tag Required:</strong> 1. <em>Gin Galaxy</em>, 2. <em>Tequila Sunrise</em>, 3. <em>Tia Marie Zombie</em>.<br>
+                        <strong>Non-Alcoholic:</strong> 1. <em>Lemon Iced Tea</em>. Drink responsibly, dormies!
+                    </p>
+                    <button onclick="launchGame(4)" class="bubble-target mt-1 w-full py-2 rounded-xl bg-berry text-white text-xs font-bold">
+                        🍸 Play Bartender Rush
+                    </button>
+                </div>
+
+                <!-- Card 3: Season 17 Superlatives & Voices of Consuelo -->
+                <div class="bubble-target bg-white/90 rounded-2xl p-5 border border-evergreen/40 shadow-md space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full bg-evergreen/15 text-evergreen font-bold text-xs">SEASON 17 AWARDS</span>
+                        <span class="text-xl">🌟</span>
+                    </div>
+                    <h3 class="font-serifTitle font-bold text-lg text-evergreen">Superlatives & Serenade</h3>
+                    <p class="text-xs text-charcoal/80 leading-relaxed">
+                        Featuring <strong>Voices of Consuelo</strong> (Christmas Serenade for a Cause, Dec 8–9) and all 12 <strong>Season 17 Class Superlatives</strong> categories! Note: Registration form is officially closed for tonight's party.
+                    </p>
+                    <button onclick="launchGame(5)" class="bubble-target mt-1 w-full py-2 rounded-xl bg-gold text-evergreen text-xs font-bold">
+                        🏅 Play Superlatives Quiz
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: 360° VR DORM HALLWAY EXPERIENCE -->
+        <div id="vrView" class="hidden space-y-4">
+            <div class="bg-evergreen text-parchment rounded-3xl p-4 sm:p-6 border-2 border-gold shadow-2xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-gold text-evergreen font-extrabold text-xs">360° WEBGL VR</span>
+                            <h2 class="font-serifTitle text-xl sm:text-2xl font-bold text-goldBright">Casa Consuelo 360° VR Dormitory Hallway</h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-parchment/85 mt-1">
+                            Drag mouse or swipe to look 360° around the decorated dorm corridor! Use <strong>W/S or Up/Down</strong> (or buttons) to walk down the hall and click any glowing Christmas door to play its mini-game.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="vrMove(-2.5)" class="bubble-target px-3 py-2 rounded-xl bg-parchment/15 hover:bg-parchment/25 text-xs font-bold border border-gold/40">⬆️ Walk Forward</button>
+                        <button onclick="vrMove(2.5)" class="bubble-target px-3 py-2 rounded-xl bg-parchment/15 hover:bg-parchment/25 text-xs font-bold border border-gold/40">⬇️ Walk Back</button>
+                        <button onclick="toggleVrAutoRotate()" id="vrAutoBtn" class="bubble-target px-3 py-2 rounded-xl bg-gold text-evergreen text-xs font-bold">🔄 Auto-Pan: OFF</button>
+                        <button onclick="switchView('hub')" class="bubble-target px-3 py-2 rounded-xl bg-berry text-white text-xs font-bold">✖ Exit VR</button>
+                    </div>
+                </div>
+
+                <!-- 3D Three.js Canvas Wrapper -->
+                <div id="vrContainer" class="relative w-full h-[460px] sm:h-[540px] rounded-2xl overflow-hidden border-2 border-gold/60 bg-black shadow-inner cursor-grab active:cursor-grabbing">
+                    <!-- VR HUD Crosshair & Door Label -->
+                    <div class="absolute top-3 left-3 z-10 bg-black/60 backdrop-blur-md text-parchment px-3 py-1.5 rounded-xl border border-gold/40 text-xs pointer-events-none">
+                        🧭 360° Look: Click & Drag | 🚪 Click a 3D Door to Launch Game
+                    </div>
+                    <div id="vrHoveredDoorTag" class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-10 bg-evergreen/95 text-goldBright px-4 py-2 rounded-full border-2 border-gold font-bold text-xs sm:text-sm shadow-xl pointer-events-none">
+                        🚪 Door Portal
+                    </div>
+                </div>
+
+                <!-- Quick Door Teleport Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1" id="vrDoorButtons">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- EXPLOSIVE BOMB-DISMISS MODAL DIALOG SYSTEM -->
+    <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <!-- Dialog Box Container (Clicking OUTSIDE on #modalBackdrop triggers a BOMB EXPLOSION!) -->
+        <div id="modalDialog" class="relative w-full max-w-4xl bg-parchment text-charcoal rounded-3xl border-4 border-gold shadow-2xl overflow-hidden my-auto transform transition-all">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-evergreen via-evergreenLight to-evergreen text-parchment px-5 py-3.5 flex items-center justify-between border-b-2 border-gold">
+                <div class="flex items-center gap-2.5">
+                    <span id="modalIcon" class="text-2xl">🎄</span>
+                    <div>
+                        <h3 id="modalTitle" class="font-serifTitle font-bold text-lg sm:text-xl text-goldBright leading-tight">Game Title</h3>
+                        <p id="modalSubtitle" class="text-[11px] text-parchment/80">Casa Consuelo Season 17 • Click outside dialog to detonate like a bomb!</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="speakModalGuide()" class="bubble-target px-2.5 py-1.5 rounded-xl bg-gold/20 hover:bg-gold/30 text-goldBright text-xs font-bold border border-gold/40" title="AI Voice Instructions">
+                        🎙️ Voice
+                    </button>
+                    <button onclick="detonateModalBomb(event)" class="bubble-target px-3 py-1.5 rounded-xl bg-berry hover:bg-berryLight text-white text-xs font-extrabold shadow" title="Detonate & Close Dialog">
+                        💣 BOOM / Close
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div id="modalBody" class="p-4 sm:p-6 max-h-[78vh] overflow-y-auto space-y-4">
+                <!-- Dynamic Game / Event Content -->
+            </div>
+
+            <!-- Modal Footer Hint -->
+            <div class="bg-parchmentDark/90 px-5 py-2 border-t border-gold/30 flex flex-wrap items-center justify-between text-[11px] text-charcoal/75">
+                <span>🫧 Hover or click buttons for bubbles</span>
+                <span class="font-bold text-berry">💥 Tip: Click anywhere outside this box to explode the dialog like a bomb!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-12 bg-evergreen text-parchment/85 border-t-2 border-gold py-6 px-4 text-center text-xs space-y-1.5">
+        <p class="font-display font-bold text-goldBright text-sm tracking-wider">CASA CONSUELO DORMITORY • CHRISTMAS PARTY 2026 (SEASON 17)</p>
+        <p>"Growing in Goodness: A Year of Growing in Virtue and Loving More Deeply" • Friday, December 11, 2026</p>
+        <p class="text-parchment/60">Celebrating the North Pole Express Door Decorating Competition & 2025–2026 1st Runner-Up Champions</p>
+    </footer>
+
+    <script>
+        /* =========================================================================
+           1. CASA CONSUELO SEASON 17 DATA (FROM ALL UPLOADED POSTERS)
+           ========================================================================= */
+        const CASA_DATA = {
+            eventTitle: "Casa Consuelo Christmas Party 2026",
+            theme: "Growing in Goodness: A Year of Growing in Virtue and Loving More Deeply",
+            season: "Season 17",
+            date: "Friday, December 11, 2026 • 4:00 PM until late",
+            venue: "Casa Consuelo Dormitory",
+            runnerUpLegacy: "2025–2026 1st Runner-Up — North Pole Express Door Decorating Competition",
+            highlights: [
+                "Food & Festive Feast",
+                "Interactive Games & 10-Challenge Arcade",
+                "Music & Voices of Consuelo (Christmas Serenade for a Cause, Dec 8–9)",
+                "North Pole Express Door Decorating Competition",
+                "Season 17 Superlatives and Awarding",
+                "That Holiday Spirit Beverages Bar (18+ Blue Tag Rule)"
+            ],
+            registration: {
+                regular: "₱500",
+                earlyBird: "₱450 (Dec 6–7, 2026 until 9:00 PM)",
+                status: "Form Closed — Party Night Live!"
+            },
+            beverages: {
+                alcoholic: [
+                    { name: "Gin Galaxy", color: "#6366f1", ingredients: ["Gin", "Blue Curaçao", "Tonic", "Star Glitter"], emoji: "🌌" },
+                    { name: "Tequila Sunrise", color: "#f97316", ingredients: ["Tequila", "Orange Juice", "Grenadine", "Cherry"], emoji: "🌅" },
+                    { name: "Tia Marie Zombie", color: "#dc2626", ingredients: ["Tia Maria", "Dark Rum", "Pineapple", "Lime"], emoji: "🧟" }
+                ],
+                nonAlcoholic: [
+                    { name: "Lemon Iced Tea", color: "#eab308", ingredients: ["Brewed Tea", "Fresh Lemon", "Honey Syrup", "Ice"], emoji: "🍋" }
+                ]
+            },
+            superlatives: {
+                "Mr. Consuelo": ["Cholo Pangilinan", "Clyde Joseph T. Dela Cruz", "David V. Leviste", "Dwight Dexter Jay Alvarez", "Jay Vincent S. Flores", "Jerson John A. Salang", "Mark Daniel L. Pangilinan", "Mark Justin G. Leppago"],
+                "Ms. Consuelo": ["Amber Gabrielle Benicarlo", "Ashley Nicole P. Francisco", "Christine Mojica", "Crisha Nicole D. Briones", "Kyrie Blaze D. Nangel", "Mikhaella Q. Ocampo", "Pearl Jasmine Q. Obidos", "Princess Miel V. Dela Cruz"],
+                "Life of the Party": ["Ashley Nicole P. Francisco", "Cholo Pangilinan", "David V. Leviste", "Jairus Luc Kriztorei J. Lagon", "Jerson John A. Salang", "Pearl Jasmine Q. Obidos"],
+                "Personality Plus": ["Ashley Nicole P. Francisco", "David V. Leviste", "Justin Kyle D. Nangel", "Kyrie Blaze D. Nangel", "Mark Henry P. Bronzal", "Pearl Jasmine Q. Obidos"],
+                "Class Genius": ["Brent Bryley D. Datuin", "Cyrus Jun C. Mesina", "David V. Leviste", "Dhayne Russel S. Garcia", "Regio Noel P. De Vera", "Ween Anya M. Mapaye"],
+                "Most Athletic": ["Cholo Pangilinan", "Clyde Joseph T. Dela Cruz", "Franck Marthy G. Bote", "Mark Justin G. Leppago", "Nathaniel D. Asi", "Prince Ardee M. Romero"],
+                "Class Musician": ["Alexandre Noel C. Castillo", "Arthur Casimiro M. Mapaye", "Ethan James F. Lacson", "Ma. Vianca Charlene A. Valencia", "Maria Stephane A. Tiaga", "Mikhaella Q. Ocampo"],
+                "Best Dressed": ["Amber Gabrielle Benicarlo", "Clyde Joseph T. Dela Cruz", "Euri G. Espino", "Ianna Alexis T. Cariño", "Jerson John A. Salang", "Mikhaella Q. Ocampo"],
+                "Best Hair": ["Christine Mojica", "Katharine Mica D. Trugo", "Lance T. Sabio", "Mark Henry P. Bronzal", "Mikhaella Q. Ocampo", "Nathaniel D. Asi"],
+                "Resident Comedian": ["Arthur Casimiro M. Mapaye", "Cholo Pangilinan", "Ethan James F. Lacson", "Jairus Luc Kriztorei J. Lagon", "Noel Gerard D. Gob", "Regio Noel P. De Vera"],
+                "Most Likely to Be Famous": ["Aeron Patrick B. Daquioag", "Clyde Joseph T. Dela Cruz", "Cyril Benedict B. Daquioag", "David V. Leviste", "Jerson John A. Salang", "Mikhaella Q. Ocampo"],
+                "The Cutest Couple": ["Cholo Pangilinan & Pearl Jasmine Q. Obidos", "Cyrus Jun C. Mesina & Eula G. Espino"]
+            }
+        };
+
+        const GAMES_LIST = [
+            { id: 1, title: "North Pole Door Studio", tag: "1st Runner-Up Craft", icon: "🚪", desc: "Design & decorate a championship Casa Consuelo dorm door with wreaths, parol, ribbons & fairy lights.", guide: "Click ornaments to decorate your dorm door and aim for the 1st Runner-Up North Pole Express award!" },
+            { id: 2, title: "2025–2026 Legacy Match", tag: "Memory Cards", icon: "🃏", desc: "Match pairs of Casa Consuelo Season 17 & 2025–2026 1st Runner-Up memorabilia cards.", guide: "Flip two cards at a time to match all Casa Consuelo Christmas Party icons!" },
+            { id: 3, title: "Parol & Fairy Lights Wire", tag: "Circuit Puzzle", icon: "💡", desc: "Rotate the glowing wire tiles to connect power to the North Pole Express Dorm Door!", guide: "Click the circuit tiles to rotate them and light up the Christmas parol!" },
+            { id: 4, title: "That Holiday Spirit Bar", tag: "18+ Blue Tag Rush", icon: "🍹", desc: "Serve Gin Galaxy, Tequila Sunrise, Tia Marie Zombie & Lemon Iced Tea — check the 18+ Blue Tag!", guide: "Check if the dormer has a Blue Tag! Serve alcoholic drinks only to 18+ Blue Tag wearers, and Lemon Iced Tea otherwise!" },
+            { id: 5, title: "Season 17 Superlatives", tag: "Nominee Trivia", icon: "👑", desc: "Match real Season 17 finalists like Cholo, Mikhaella, David & Pearl to their award categories!", guide: "Pick the real Casa Consuelo Season 17 finalist who belongs to the displayed superlative category!" },
+            { id: 6, title: "Voices of Consuelo Beat", tag: "Rhythm Serenade", icon: "🎶", desc: "Tap the falling caroling notes on beat for the Christmas Serenade for a Cause!", guide: "Press keys 1, 2, 3, 4 or tap the lanes when the glowing stars hit the golden bar!" },
+            { id: 7, title: "Door Ornament Catcher", tag: "Arcade Catch", icon: "🧦", desc: "Move the Christmas stocking to catch 1st Runner-Up trophies & stars while dodging bombs!", guide: "Move your mouse or tap left and right to catch falling stars and trophies, but avoid the bombs!" },
+            { id: 8, title: "Growing in Goodness Words", tag: "Virtue Scramble", icon: "🔤", desc: "Unscramble Casa Consuelo virtues, Season 17 themes, and dorm party secrets.", guide: "Unscramble the Christmas letters to reveal the hidden Casa Consuelo Season 17 word!" },
+            { id: 9, title: "Spot the Door Oddity", tag: "Visual Eagle-Eye", icon: "🔍", desc: "Find the mismatched Christmas ornament hiding among the North Pole Express door tiles!", guide: "Quickly click the one ornament that looks different from the rest before time runs out!" },
+            { id: 10, title: "1st Runner-Up Finale Sky", tag: "Fireworks & Lusis", icon: "🎆", desc: "Ignite rapid-fire rockets across Casa Consuelo to unlock your official 1st Runner-Up Certificate!", guide: "Click the sky targets as fast as you can to launch grand finale fireworks!" }
+        ];
+
+        /* =========================================================================
+           2. STATE MANAGEMENT
+           ========================================================================= */
+        let totalScore = 0;
+        let completedGames = new Set();
+        let activeGameLoop = null;
+        let activeGameTimer = null;
+        let currentModalGameId = null;
+        let audioEnabled = true;
+        let audioCtx = null;
+        let lastLusisSoundTime = 0;
+        let lastBubbleSoundTime = 0;
+
+        function addScore(gameId, points) {
+            totalScore += points;
+            if (gameId) completedGames.add(gameId);
+            document.getElementById('totalScoreDisplay').textContent = totalScore.toLocaleString();
+            document.getElementById('gamesCompletedDisplay').textContent = `${completedGames.size} / 10`;
+            renderGamesGrid();
+        }
+
+        /* =========================================================================
+           3. WEB AUDIO API SYNTHESIZER (LUSIS SPARKLER, FIREWORKS, BUBBLES, BOMB!)
+           ========================================================================= */
+        function ensureAudio() {
+            if (!audioEnabled) return null;
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const icon = document.getElementById('audioIcon');
+            const btn = document.getElementById('audioToggleBtn');
+            icon.textContent = audioEnabled ? '🔊' : '🔇';
+            btn.innerHTML = `<span id="audioIcon">${audioEnabled ? '🔊' : '🔇'}</span> <span class="hidden md:inline">${audioEnabled ? 'SFX ON' : 'SFX OFF'}</span>`;
+            if (audioEnabled) {
+                ensureAudio();
+                playBubbleSound();
+            }
+        }
+
+        // Gentle crackling sizzle for mouse-following Lusis sparkler
+        function playLusisCrackle() {
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            if (now - lastLusisSoundTime < 0.09) return;
+            lastLusisSoundTime = now;
+
+            const bufferSize = Math.floor(ctx.sampleRate * 0.045);
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+            }
+
+            const noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 3200 + Math.random() * 2600;
+            filter.Q.value = 2.5;
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.055, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            noise.start(now);
+        }
+
+        // Firework Launch Whoosh + Sparkling Burst Boom
+        function playFireworkSound() {
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+
+            // 1. Whistle launch
+            const osc = ctx.createOscillator();
+            const oscGain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(1150, now + 0.22);
+            oscGain.gain.setValueAtTime(0.06, now);
+            oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.connect(oscGain);
+            oscGain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.25);
+
+            // 2. Burst crackle after 0.22s
+            const burstStart = now + 0.22;
+            const bufferSize = Math.floor(ctx.sampleRate * 0.45);
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                const crackle = Math.random() > 0.92 ? (Math.random() * 2 - 1) : (Math.random() * 0.4 - 0.2);
+                data[i] = crackle * Math.exp(-i / (bufferSize * 0.3));
+            }
+            const noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1400, burstStart);
+            filter.frequency.exponentialRampToValueAtTime(180, burstStart + 0.45);
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.24, burstStart);
+            gain.gain.exponentialRampToValueAtTime(0.001, burstStart + 0.45);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            noise.start(burstStart);
+        }
+
+        // Playful Water Bubble Bloop Sound on Hover & Click
+        function playBubbleSound() {
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            if (now - lastBubbleSoundTime < 0.065) return;
+            lastBubbleSoundTime = now;
+
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const baseFreq = 380 + Math.random() * 340;
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(baseFreq, now);
+            osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.85, now + 0.09);
+
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.1);
+        }
+
+        // Dramatic Bomb Explosion Boom when clicking outside Dialog Box!
+        function playBombExplosionSound() {
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+
+            // Sub-bass shockwave punch
+            const sub = ctx.createOscillator();
+            const subGain = ctx.createGain();
+            sub.type = 'triangle';
+            sub.frequency.setValueAtTime(150, now);
+            sub.frequency.exponentialRampToValueAtTime(24, now + 0.75);
+            subGain.gain.setValueAtTime(0.55, now);
+            subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+            sub.connect(subGain);
+            subGain.connect(ctx.destination);
+            sub.start(now);
+            sub.stop(now + 0.82);
+
+            // Fiery explosion noise roar
+            const bufferSize = Math.floor(ctx.sampleRate * 0.95);
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
+            }
+            const noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(950, now);
+            filter.frequency.exponentialRampToValueAtTime(75, now + 0.9);
+
+            const noiseGain = ctx.createGain();
+            noiseGain.gain.setValueAtTime(0.45, now);
+            noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+
+            noise.connect(filter);
+            filter.connect(noiseGain);
+            noiseGain.connect(ctx.destination);
+            noise.start(now);
+        }
+
+        // Festive Chime / Win Fanfare
+        function playWinChime() {
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((freq, idx) => {
+                const now = ctx.currentTime + idx * 0.09;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.36);
+            });
+        }
+
+        /* =========================================================================
+           4. AI VOICE HOST (WEB SPEECH API)
+           ========================================================================= */
+        const HOST_QUOTES = [
+            "Maligayang Pasko, Casa Consuelo Season 17! Welcome to Growing in Goodness!",
+            "Shoutout to our 2025 to 2026 First Runner-Up champions! Let's decorate the North Pole Express doors!",
+            "Reminder dormies: 18 plus dormies need a blue tag at That Holiday Spirit bar before ordering Gin Galaxy or Tequila Sunrise!",
+            "Tip: Hover and click anything to make bubbles, and click outside any dialog box to detonate it like a bomb!",
+            "Voices of Consuelo presents A Christmas Serenade for a Cause! Ready your singing voices and high scores!"
+        ];
+
+        function populateVoices() {
+            const select = document.getElementById('voiceSelect');
+            if (!('speechSynthesis' in window) || !select) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices.length) return;
+            select.innerHTML = '<option value="auto">🎙️ AI Voice: Auto Host</option>';
+            voices.slice(0, 15).forEach((v, i) => {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = `🎙️ ${v.name.slice(0, 24)} (${v.lang})`;
+                select.appendChild(opt);
+            });
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = populateVoices;
+            populateVoices();
+        }
+
+        function speakHost(text) {
+            if (!audioEnabled || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                const voices = window.speechSynthesis.getVoices();
+                const select = document.getElementById('voiceSelect');
+                if (select && select.value !== 'auto' && voices[select.value]) {
+                    utter.voice = voices[select.value];
+                }
+                utter.rate = 1.04;
+                utter.pitch = 1.12;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
+        function speakRandomHostLine() {
+            ensureAudio();
+            const line = HOST_QUOTES[Math.floor(Math.random() * HOST_QUOTES.length)];
+            speakHost(line);
+            spawnBubbleBurst(window.innerWidth * 0.82, 60, 14);
+        }
+
+        function speakModalGuide() {
+            const g = GAMES_LIST.find(x => x.id === currentModalGameId);
+            if (g) speakHost(g.guide);
+            else speakHost("Welcome to Casa Consuelo Season 17! Click outside this dialog box to detonate it like a bomb!");
+        }
+
+        /* =========================================================================
+           5. INTERACTIVE CANVAS: LUSIS SPARKLER, FIREWORKS, BUBBLES & BOMB SHRAPNEL
+           ========================================================================= */
+        const fxCanvas = document.getElementById('fxCanvas');
+        const fxCtx = fxCanvas.getContext('2d');
+        let particles = [];
+        let bubbles = [];
+        let rockets = [];
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let isMouseMoving = false;
+        let lusisTipAngle = 0;
+
+        function resizeFxCanvas() {
+            fxCanvas.width = window.innerWidth;
+            fxCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeFxCanvas);
+        resizeFxCanvas();
+
+        // Spawn Lusis (Filipino Sparkler) glowing golden-white sparks along mouse path
+        function spawnLusisSparks(x, y, count = 7) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 1.5 + Math.random() * 5.5;
+                const colors = ['#FFF9D6', '#FDE047', '#F59E0B', '#FB923C', '#FFFFFF'];
+                particles.push({
+                    type: 'lusis',
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 0.5,
+                    size: 1.5 + Math.random() * 2.5,
+                    alpha: 1,
+                    decay: 0.035 + Math.random() * 0.03,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    branch: Math.random() > 0.65
+                });
+            }
+        }
+
+        // Launch a colorful Firework rocket from bottom toward (targetX, targetY)
+        function launchFirework(targetX, targetY) {
+            playFireworkSound();
+            const startX = targetX + (Math.random() * 140 - 70);
+            const startY = window.innerHeight + 10;
+            const palette = ['#F5C85B', '#EF4444', '#22C55E', '#38BDF8', '#E879F9', '#FB923C'];
+            const color = palette[Math.floor(Math.random() * palette.length)];
+            rockets.push({
+                x: startX,
+                y: startY,
+                tx: targetX,
+                ty: targetY,
+                vx: (targetX - startX) / 18,
+                vy: (targetY - startY) / 18,
+                life: 18,
+                color
+            });
+        }
+
+        function explodeFirework(x, y, baseColor) {
+            const palette = [baseColor, '#FFFBEB', '#F5C85B', '#F43F5E', '#34D399', '#60A5FA'];
+            for (let i = 0; i < 65; i++) {
+                const angle = (Math.PI * 2 * i) / 65 + (Math.random() * 0.2);
+                const speed = 2 + Math.random() * 7.5;
+                particles.push({
+                    type: 'firework',
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: 2.2 + Math.random() * 2.5,
+                    alpha: 1,
+                    decay: 0.015 + Math.random() * 0.015,
+                    color: palette[Math.floor(Math.random() * palette.length)]
+                });
+            }
+        }
+
+        // Spawn Rising Iridescent Bubbles on Hover & Click
+        function spawnBubbleBurst(x, y, count = 6) {
+            for (let i = 0; i < count; i++) {
+                bubbles.push({
+                    x: x + (Math.random() * 44 - 22),
+                    y: y + (Math.random() * 26 - 13),
+                    vx: (Math.random() - 0.5) * 2.2,
+                    vy: -(1.4 + Math.random() * 2.8),
+                    radius: 5 + Math.random() * 11,
+                    alpha: 0.9,
+                    wobble: Math.random() * Math.PI * 2,
+                    hue: Math.floor(Math.random() * 360)
+                });
+            }
+        }
+
+        // Spawn Massive Bomb Explosion Shrapnel & Fireball when Dialog Box is clicked outside
+        function spawnBombExplosion(x, y) {
+            const fireColors = ['#FF4500', '#FF8C00', '#FFD700', '#FFFFFF', '#DC2626', '#1E1B18'];
+            // Shockwave ring
+            particles.push({
+                type: 'shockwave',
+                x,
+                y,
+                radius: 15,
+                maxRadius: Math.max(window.innerWidth, window.innerHeight) * 0.45,
+                alpha: 1,
+                color: '#FBBF24'
+            });
+            // 130 fiery shrapnel & smoke chunks
+            for (let i = 0; i < 130; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 3 + Math.random() * 16;
+                particles.push({
+                    type: 'bomb',
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: 4 + Math.random() * 9,
+                    alpha: 1,
+                    decay: 0.014 + Math.random() * 0.016,
+                    color: fireColors[Math.floor(Math.random() * fireColors.length)]
+                });
+            }
+            spawnBubbleBurst(x, y, 22);
+        }
+
+        // Global Mouse & Touch Listeners for Lusis, Fireworks & Bubbles
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            isMouseMoving = true;
+            lusisTipAngle += 0.35;
+            spawnLusisSparks(mouseX, mouseY, 5);
+            playLusisCrackle();
+        });
+
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) {
+                mouseX = e.touches[0].clientX;
+                mouseY = e.touches[0].clientY;
+                isMouseMoving = true;
+                spawnLusisSparks(mouseX, mouseY, 5);
+                playLusisCrackle();
+            }
+        }, { passive: true });
+
+        window.addEventListener('click', (e) => {
+            ensureAudio();
+            // Spawn bubbles on every click
+            spawnBubbleBurst(e.clientX, e.clientY, 8);
+            playBubbleSound();
+
+            // Launch fireworks when clicking anywhere (unless clicking the backdrop bomb which has its own huge explosion)
+            if (e.target.id !== 'modalBackdrop') {
+                launchFirework(e.clientX, e.clientY);
+            }
+        });
+
+        // Bubble Hover Listener on Interactive Elements
+        document.addEventListener('mouseover', (e) => {
+            const target = e.target.closest('button, .bubble-target, input, select');
+            if (target && !target.dataset.bubbledRecently) {
+                target.dataset.bubbledRecently = '1';
+                setTimeout(() => delete target.dataset.bubbledRecently, 180);
+                const rect = target.getBoundingClientRect();
+                spawnBubbleBurst(rect.left + rect.width * Math.random(), rect.top + rect.height * 0.5, 4);
+                playBubbleSound();
+            }
+        });
+
+        // Main FX Animation Loop
+        function animateFx() {
+            fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+            // Draw glowing Lusis Sparkler core at cursor
+            if (isMouseMoving) {
+                const grad = fxCtx.createRadialGradient(mouseX, mouseY, 1, mouseX, mouseY, 22);
+                grad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+                grad.addColorStop(0.4, 'rgba(253, 224, 71, 0.75)');
+                grad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+                fxCtx.fillStyle = grad;
+                fxCtx.beginPath();
+                fxCtx.arc(mouseX, mouseY, 22, 0, Math.PI * 2);
+                fxCtx.fill();
+
+                // Cross star flare on Lusis tip
+                fxCtx.strokeStyle = 'rgba(255, 250, 210, 0.9)';
+                fxCtx.lineWidth = 2;
+                for (let a = 0; a < 4; a++) {
+                    const ang = lusisTipAngle + (a * Math.PI) / 2;
+                    fxCtx.beginPath();
+                    fxCtx.moveTo(mouseX - Math.cos(ang) * 14, mouseY - Math.sin(ang) * 14);
+                    fxCtx.lineTo(mouseX + Math.cos(ang) * 14, mouseY + Math.sin(ang) * 14);
+                    fxCtx.stroke();
+                }
+            }
+
+            // Update & Draw Rockets
+            for (let i = rockets.length - 1; i >= 0; i--) {
+                const r = rockets[i];
+                r.x += r.vx;
+                r.y += r.vy;
+                r.life--;
+
+                fxCtx.fillStyle = r.color;
+                fxCtx.beginPath();
+                fxCtx.arc(r.x, r.y, 3.5, 0, Math.PI * 2);
+                fxCtx.fill();
+
+                spawnLusisSparks(r.x, r.y, 2);
+
+                if (r.life <= 0) {
+                    explodeFirework(r.x, r.y, r.color);
+                    rockets.splice(i, 1);
+                }
+            }
+
+            // Update & Draw Particles (Lusis, Fireworks, Bomb Shrapnel, Shockwave)
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                if (p.type === 'shockwave') {
+                    p.radius += 26;
+                    p.alpha -= 0.045;
+                    if (p.alpha <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    fxCtx.save();
+                    fxCtx.strokeStyle = `rgba(251, 191, 36, ${p.alpha})`;
+                    fxCtx.lineWidth = 8 * p.alpha;
+                    fxCtx.beginPath();
+                    fxCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    fxCtx.stroke();
+                    fxCtx.restore();
+                    continue;
+                }
+
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.type === 'firework' || p.type === 'bomb') {
+                    p.vy += 0.14; // gravity
+                    p.vx *= 0.97;
+                } else {
+                    p.vy += 0.06;
+                }
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                fxCtx.save();
+                fxCtx.globalAlpha = Math.max(0, p.alpha);
+                fxCtx.fillStyle = p.color;
+                fxCtx.beginPath();
+                fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                fxCtx.fill();
+
+                if (p.branch) {
+                    fxCtx.strokeStyle = p.color;
+                    fxCtx.lineWidth = 1.2;
+                    fxCtx.beginPath();
+                    fxCtx.moveTo(p.x, p.y);
+                    fxCtx.lineTo(p.x - p.vx * 2.5, p.y - p.vy * 2.5);
+                    fxCtx.stroke();
+                }
+                fxCtx.restore();
+            }
+
+            // Update & Draw Iridescent Bubbles
+            for (let i = bubbles.length - 1; i >= 0; i--) {
+                const b = bubbles[i];
+                b.wobble += 0.08;
+                b.x += b.vx + Math.sin(b.wobble) * 0.65;
+                b.y += b.vy;
+                b.alpha -= 0.011;
+
+                if (b.alpha <= 0 || b.y < -30) {
+                    bubbles.splice(i, 1);
+                    continue;
+                }
+
+                fxCtx.save();
+                fxCtx.globalAlpha = b.alpha;
+                const bGrad = fxCtx.createRadialGradient(
+                    b.x - b.radius * 0.3,
+                    b.y - b.radius * 0.3,
+                    b.radius * 0.1,
+                    b.x,
+                    b.y,
+                    b.radius
+                );
+                bGrad.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+                bGrad.addColorStop(0.55, `hsla(${b.hue}, 85%, 72%, 0.25)`);
+                bGrad.addColorStop(1, `hsla(${(b.hue + 90) % 360}, 90%, 65%, 0.65)`);
+
+                fxCtx.fillStyle = bGrad;
+                fxCtx.beginPath();
+                fxCtx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+                fxCtx.fill();
+
+                fxCtx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+                fxCtx.lineWidth = 1.2;
+                fxCtx.stroke();
+                fxCtx.restore();
+            }
+
+            requestAnimationFrame(animateFx);
+        }
+        animateFx();
+
+        /* =========================================================================
+           6. MODAL DIALOG SYSTEM WITH BOMB EXPLOSION ON OUTSIDE CLICK
+           ========================================================================= */
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const modalDialog = document.getElementById('modalDialog');
+
+        function clearActiveGameLoops() {
+            if (activeGameLoop) {
+                cancelAnimationFrame(activeGameLoop);
+                activeGameLoop = null;
+            }
+            if (activeGameTimer) {
+                clearInterval(activeGameTimer);
+                activeGameTimer = null;
+            }
+        }
+
+        function openModal({ icon, title, subtitle, html, gameId = null }) {
+            clearActiveGameLoops();
+            currentModalGameId = gameId;
+            document.getElementById('modalIcon').textContent = icon;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalSubtitle').textContent = subtitle;
+            document.getElementById('modalBody').innerHTML = html;
+
+            modalDialog.classList.remove('dialog-exploding');
+            modalBackdrop.classList.remove('hidden');
+
+            const rect = modalDialog.getBoundingClientRect();
+            spawnBubbleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+        }
+
+        function detonateModalBomb(e) {
+            if (modalBackdrop.classList.contains('hidden')) return;
+            clearActiveGameLoops();
+
+            const rect = modalDialog.getBoundingClientRect();
+            const boomX = e && e.clientX ? e.clientX : rect.left + rect.width / 2;
+            const boomY = e && e.clientY ? e.clientY : rect.top + rect.height / 2;
+
+            playBombExplosionSound();
+            spawnBombExplosion(boomX, boomY);
+
+            // Screen Shake + Flash
+            document.body.classList.remove('bomb-shake');
+            void document.body.offsetWidth;
+            document.body.classList.add('bomb-shake');
+
+            const flash = document.getElementById('bombFlash');
+            flash.style.opacity = '0.85';
+            setTimeout(() => { flash.style.opacity = '0'; }, 140);
+
+            // Explode dialog box outward
+            modalDialog.classList.add('dialog-exploding');
+            setTimeout(() => {
+                modalBackdrop.classList.add('hidden');
+                modalDialog.classList.remove('dialog-exploding');
+                currentModalGameId = null;
+            }, 410);
+        }
+
+        // Clicking OUTSIDE the dialog box (directly on #modalBackdrop) detonates it like a bomb!
+        modalBackdrop.addEventListener('click', (e) => {
+            if (e.target === modalBackdrop) {
+                detonateModalBomb(e);
+            }
+        });
+
+        // Clicking INSIDE the dialog box spawns extra festive bubbles!
+        modalDialog.addEventListener('click', (e) => {
+            spawnBubbleBurst(e.clientX, e.clientY, 6);
+        });
+
+        /* =========================================================================
+           7. EVENT POSTER & 1ST RUNNER-UP PRIZE MODALS
+           ========================================================================= */
+        function openPosterModal() {
+            openModal({
+                icon: '📜',
+                title: 'Casa Consuelo Christmas Party 2026 — Official Event Guide',
+                subtitle: 'Season 17 • Growing in Goodness • Friday, Dec 11, 2026',
+                html: `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-2xl p-4 border-2 border-gold space-y-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-evergreen text-goldBright text-xs font-bold">INVITATION & HIGHLIGHTS</span>
+                            <h4 class="font-serifTitle font-bold text-xl text-evergreen">Growing in Goodness (Season 17)</h4>
+                            <p class="text-xs text-charcoal/80 italic">"A Year of Growing in Virtue and Loving More Deeply"</p>
+                            <ul class="text-xs space-y-1.5 text-charcoal">
+                                <li>📅 <strong>Date:</strong> Friday, December 11, 2026 | 4:00 PM until late</li>
+                                <li>📍 <strong>Venue:</strong> Casa Consuelo Dormitory</li>
+                                <li>🚂 <strong>Door Contest:</strong> North Pole Express Door Decorating Competition (Honoring 2025–2026 1st Runner-Up!)</li>
+                                <li>🎶 <strong>Voices of Consuelo:</strong> Christmas Serenade for a Cause (Dec 8–9, 3–6 PM)</li>
+                                <li>📸 <strong>Retro Yearbook Photoshoot:</strong> Season 17 Class Superlatives (Dec 7–9 at Basketball Court)</li>
+                                <li>🎟️ <strong>Registration:</strong> Regular ₱500 / Early Bird ₱450 — <em>Form now closed for party night!</em></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-4 border-2 border-berry space-y-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-berry text-white text-xs font-bold">THAT HOLIDAY SPIRIT • BAR MENU</span>
+                            <h4 class="font-serifTitle font-bold text-xl text-berry">Beverages Menu</h4>
+                            <div class="space-y-2 text-xs">
+                                <div class="p-2.5 rounded-xl bg-red-50 border border-berry/20">
+                                    <p class="font-bold text-berry mb-1">🍸 Alcoholic Drinks (18+ Blue Tag Required)</p>
+                                    <ol class="list-decimal list-inside space-y-0.5 font-semibold">
+                                        <li>Gin Galaxy 🌌</li>
+                                        <li>Tequila Sunrise 🌅</li>
+                                        <li>Tia Marie Zombie 🧟</li>
+                                    </ol>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-amber-50 border border-gold/30">
+                                    <p class="font-bold text-evergreen mb-1">🍋 Non-Alcoholic Drinks (All Dormers)</p>
+                                    <ol class="list-decimal list-inside font-semibold">
+                                        <li>Lemon Iced Tea</li>
+                                    </ol>
+                                </div>
+                                <p class="text-[11px] font-semibold text-berry italic">
+                                    "18+ dormies only, a blue tag will be given. Only people wearing the blue tag will be served by the bartenders. Drink responsibly."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            });
+            speakHost("Here is the official Casa Consuelo Christmas Party 2026 guide and That Holiday Spirit beverages menu!");
+        }
+
+        function openPrizeChestModal() {
+            const unlocked = completedGames.size >= 3 || totalScore >= 300;
+            openModal({
+                icon: '🏆',
+                title: '2025–2026 1st Runner-Up & Season 17 Door Trophy Vault',
+                subtitle: 'North Pole Express Door Decorating Competition Legacy',
+                html: `
+                    <div class="text-center space-y-4 py-2">
+                        <div class="inline-block px-4 py-1.5 rounded-full bg-gold/25 border border-gold text-evergreen font-bold text-xs">
+                            SILVER-GOLD CREST • 1ST RUNNER-UP HONOR ROLL (2025–2026)
+                        </div>
+                        <div class="max-w-lg mx-auto bg-gradient-to-br from-evergreen to-[#10271D] text-parchment p-6 rounded-3xl border-4 border-gold shadow-xl space-y-3">
+                            <div class="text-5xl">🥈✨🚪</div>
+                            <h4 class="font-display text-xl sm:text-2xl font-extrabold text-goldBright">
+                                1ST RUNNER-UP LEGACY AWARD
+                            </h4>
+                            <p class="text-xs sm:text-sm text-parchment/90">
+                                Awarded to the brilliant dormers of <strong>Casa Consuelo</strong> who brought Christmas magic to our hallways in <strong>2025–2026</strong> and set the standard for the <strong>Season 17 North Pole Express Door Decorating Competition</strong>!
+                            </p>
+                            <div class="bg-black/30 rounded-2xl p-3 text-xs space-y-1">
+                                <p>Current Arcade Score: <strong class="text-goldBright">${totalScore} pts</strong></p>
+                                <p>Games Cleared: <strong class="text-goldBright">${completedGames.size} / 10</strong></p>
+                                <p class="text-amber-300 font-semibold pt-1">
+                                    ${unlocked ? '🎉 GRAND PRIZE VOUCHER UNLOCKED: Extra Holiday Treat + VIP Shoutout!' : '🔒 Clear at least 3 games (or 300 pts) to unlock the VIP 1st Runner-Up Crest!'}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            });
+        }
+
+        /* =========================================================================
+           8. RENDER 10-GAME HUB GRID
+           ========================================================================= */
+        function renderGamesGrid() {
+            const grid = document.getElementById('gamesGrid');
+            grid.innerHTML = GAMES_LIST.map(game => {
+                const done = completedGames.has(game.id);
+                return `
+                    <div onclick="launchGame(${game.id})" class="bubble-target cursor-pointer bg-white/95 rounded-2xl p-4 border-2 ${done ? 'border-emerald-600 ring-2 ring-emerald-400/30' : 'border-gold/50'} shadow-md flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${done ? 'bg-emerald-100 text-emerald-800' : 'bg-parchmentDark text-evergreen'}">
+                                    #${game.id} • ${game.tag}
+                                </span>
+                                <span class="text-2xl">${game.icon}</span>
+                            </div>
+                            <h3 class="font-serifTitle font-bold text-base text-evergreen leading-snug">${game.title}</h3>
+                            <p class="text-xs text-charcoal/75 line-clamp-3">${game.desc}</p>
+                        </div>
+                        <div class="pt-1 flex items-center justify-between">
+                            <span class="text-[11px] font-bold ${done ? 'text-emerald-700' : 'text-berry'}">
+                                ${done ? '✅ Cleared!' : '▶ Play Now'}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-evergreen text-goldBright text-[11px] font-bold">Launch</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* =========================================================================
+           9. ALL 10 PLAYABLE MINI-GAMES IMPLEMENTATION
+           ========================================================================= */
+        function launchGame(id) {
+            ensureAudio();
+            const meta = GAMES_LIST.find(g => g.id === id);
+            if (!meta) return;
+
+            switch (id) {
+                case 1: renderGame1DoorStudio(meta); break;
+                case 2: renderGame2MemoryMatch(meta); break;
+                case 3: renderGame3ParolCircuit(meta); break;
+                case 4: renderGame4BartenderRush(meta); break;
+                case 5: renderGame5SuperlativesQuiz(meta); break;
+                case 6: renderGame6RhythmCaroler(meta); break;
+                case 7: renderGame7OrnamentCatcher(meta); break;
+                case 8: renderGame8WordScramble(meta); break;
+                case 9: renderGame9SpotDifference(meta); break;
+                case 10: renderGame10FireworksFinale(meta); break;
+            }
+        }
+
+        /* --- GAME 1: NORTH POLE EXPRESS DOOR DECORATOR STUDIO --- */
+        let doorState = { theme: 'evergreen', wreath: true, parol: true, lights: true, runnerUpRibbon: true, expressSign: true, snow: true };
+        function renderGame1DoorStudio(meta) {
+            openModal({
+                icon: meta.icon,
+                title: `Game #1: ${meta.title}`,
+                subtitle: 'Customize your Casa Consuelo Dorm Door for the 1st Runner-Up & Season 17 Showcase!',
+                gameId: 1,
+                html: `
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                        <!-- Live SVG Christmas Door Preview -->
+                        <div class="md:col-span-6 flex flex-col items-center bg-parchmentDark/60 rounded-2xl p-4 border border-gold/40">
+                            <svg id="doorPreviewSvg" viewBox="0 0 260 390" class="w-56 sm:w-64 h-auto drop-shadow-xl rounded-t-2xl">
+                                <!-- Door Frame -->
+                                <rect x="10" y="10" width="240" height="375" rx="14" fill="#3E2723" stroke="#C89B3C" stroke-width="5"/>
+                                <!-- Door Body -->
+                                <rect id="doorBaseRect" x="24" y="24" width="212" height="352" rx="8" fill="#183A2B"/>
+                                <!-- Decorative Panels -->
+                                <rect x="44" y="46" width="172" height="125" rx="6" fill="none" stroke="#C89B3C" stroke-width="3"/>
+                                <rect x="44" y="205" width="172" height="145" rx="6" fill="none" stroke="#C89B3C" stroke-width="3"/>
+                                <!-- Door Knob -->
+                                <circle cx="215" cy="195" r="9" fill="#F5C85B" stroke="#78350F" stroke-width="2"/>
+                                <!-- Room Number Plate -->
+                                <rect x="100" y="30" width="60" height="20" rx="5" fill="#F5C85B"/>
+                                <text x="130" y="44" text-anchor="middle" font-size="11" font-weight="bold" fill="#183A2B">RM 2026</text>
+
+                                <!-- Layer: North Pole Express Banner -->
+                                <g id="layerExpress">
+                                    <rect x="38" y="58" width="184" height="28" rx="6" fill="#A62626" stroke="#F5C85B" stroke-width="2"/>
+                                    <text x="130" y="76" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFBEB">🚂 NORTH POLE EXPRESS</text>
+                                </g>
+
+                                <!-- Layer: Wreath -->
+                                <g id="layerWreath">
+                                    <circle cx="130" cy="128" r="32" fill="none" stroke="#15803D" stroke-width="14" stroke-dasharray="10 4"/>
+                                    <circle cx="130" cy="128" r="32" fill="none" stroke="#22C55E" stroke-width="6" stroke-dasharray="6 8"/>
+                                    <circle cx="130" cy="96" r="6" fill="#DC2626"/>
+                                    <circle cx="105" cy="112" r="4" fill="#EF4444"/>
+                                    <circle cx="155" cy="112" r="4" fill="#EF4444"/>
+                                    <circle cx="130" cy="160" r="5" fill="#F5C85B"/>
+                                </g>
+
+                                <!-- Layer: Filipino Parol Star -->
+                                <g id="layerParol">
+                                    <polygon points="130,215 141,242 170,242 147,259 156,286 130,269 104,286 113,259 90,242 119,242" fill="#F5C85B" stroke="#A62626" stroke-width="2.5"/>
+                                    <circle cx="130" cy="253" r="10" fill="#A62626"/>
+                                </g>
+
+                                <!-- Layer: 1st Runner-Up 2025-2026 Ribbon -->
+                                <g id="layerRibbon">
+                                    <rect x="46" y="298" width="168" height="34" rx="8" fill="#1E293B" stroke="#F5C85B" stroke-width="2"/>
+                                    <text x="130" y="313" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#F5C85B">🥈 1ST RUNNER-UP LEGACY</text>
+                                    <text x="130" y="325" text-anchor="middle" font-size="8.5" fill="#FFFFFF">2025–2026 • GROWING IN GOODNESS</text>
+                                </g>
+
+                                <!-- Layer: Fairy Lights -->
+                                <g id="layerLights">
+                                    <path d="M24,35 Q130,75 236,35 M24,185 Q130,225 236,185" fill="none" stroke="#FDE047" stroke-width="2"/>
+                                    <circle cx="55" cy="52" r="5" fill="#EF4444" class="fairy-bulb"/>
+                                    <circle cx="105" cy="62" r="5" fill="#38BDF8" class="fairy-bulb"/>
+                                    <circle cx="155" cy="62" r="5" fill="#22C55E" class="fairy-bulb"/>
+                                    <circle cx="205" cy="52" r="5" fill="#F5C85B" class="fairy-bulb"/>
+                                    <circle cx="65" cy="202" r="5" fill="#F5C85B" class="fairy-bulb"/>
+                                    <circle cx="130" cy="212" r="5" fill="#EF4444" class="fairy-bulb"/>
+                                    <circle cx="195" cy="202" r="5" fill="#38BDF8" class="fairy-bulb"/>
+                                </g>
+
+                                <!-- Layer: Snow Frosting -->
+                                <g id="layerSnow">
+                                    <path d="M24,24 L236,24 L236,36 Q200,45 170,34 Q130,46 90,34 Q55,44 24,35 Z" fill="#FFFFFF" opacity="0.9"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="md:col-span-6 space-y-3">
+                            <h4 class="font-serifTitle font-bold text-lg text-evergreen">Door Ornament Palette</h4>
+                            <p class="text-xs text-charcoal/80">Choose door paint & toggle festive decorations to maximize your Judges' Score!</p>
+
+                            <div class="flex gap-2">
+                                <button onclick="setDoorColor('#183A2B')" class="bubble-target flex-1 py-2 rounded-xl bg-evergreen text-white text-xs font-bold">🌲 Evergreen</button>
+                                <button onclick="setDoorColor('#8B1E1E')" class="bubble-target flex-1 py-2 rounded-xl bg-berry text-white text-xs font-bold">🍒 Berry Red</button>
+                                <button onclick="setDoorColor('#1E3A8A')" class="bubble-target flex-1 py-2 rounded-xl bg-blue-900 text-white text-xs font-bold">🌌 Midnight Blue</button>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <button onclick="toggleDoorLayer('express')" class="bubble-target p-2.5 rounded-xl bg-white border border-gold font-bold text-left">🚂 Express Banner</button>
+                                <button onclick="toggleDoorLayer('wreath')" class="bubble-target p-2.5 rounded-xl bg-white border border-gold font-bold text-left">🌿 Holiday Wreath</button>
+                                <button onclick="toggleDoorLayer('parol')" class="bubble-target p-2.5 rounded-xl bg-white border border-gold font-bold text-left">⭐ Golden Parol</button>
+                                <button onclick="toggleDoorLayer('ribbon')" class="bubble-target p-2.5 rounded-xl bg-white border border-gold font-bold text-left">🥈 1st Runner-Up Seal</button>
+                                <button onclick="toggleDoorLayer('lights')" class="bubble-target p-2.5 rounded-xl bg-white border border-gold font-bold text-left">💡 Fairy Lights</button>
+                                <button onclick="toggleDoorLayer('snow')" class="bubble-target p-2.5 rounded-xl bg-white border border-gold font-bold text-left">❄️ Roof Snow Trim</button>
+                            </div>
+
+                            <div id="doorResultBox" class="p-3 rounded-xl bg-evergreen/10 border border-evergreen/20 text-xs font-semibold text-evergreen">
+                                Active Decorations: 6 / 6 • Ready for Judging!
+                            </div>
+
+                            <button onclick="submitDoorDesign()" class="bubble-target w-full py-3 rounded-xl bg-gradient-to-r from-evergreen to-evergreenLight text-goldBright font-extrabold text-sm shadow-lg">
+                                🏆 Submit Door to North Pole Judges (+150 pts)
+                            </button>
+                        </div>
+                    </div>
+                `
+            });
+            updateDoorSvg();
+        }
+
+        function setDoorColor(hex) {
+            doorState.theme = hex;
+            updateDoorSvg();
+        }
+        function toggleDoorLayer(key) {
+            const map = { express: 'expressSign', wreath: 'wreath', parol: 'parol', ribbon: 'runnerUpRibbon', lights: 'lights', snow: 'snow' };
+            const k = map[key];
+            doorState[k] = !doorState[k];
+            updateDoorSvg();
+        }
+        function updateDoorSvg() {
+            const base = document.getElementById('doorBaseRect');
+            if (!base) return;
+            base.setAttribute('fill', doorState.theme);
+            document.getElementById('layerExpress').style.display = doorState.expressSign ? 'block' : 'none';
+            document.getElementById('layerWreath').style.display = doorState.wreath ? 'block' : 'none';
+            document.getElementById('layerParol').style.display = doorState.parol ? 'block' : 'none';
+            document.getElementById('layerRibbon').style.display = doorState.runnerUpRibbon ? 'block' : 'none';
+            document.getElementById('layerLights').style.display = doorState.lights ? 'block' : 'none';
+            document.getElementById('layerSnow').style.display = doorState.snow ? 'block' : 'none';
+
+            const count = [doorState.expressSign, doorState.wreath, doorState.parol, doorState.runnerUpRibbon, doorState.lights, doorState.snow].filter(Boolean).length;
+            document.getElementById('doorResultBox').textContent = `Active Decorations: ${count} / 6 • Festive Rating: ${count >= 5 ? '🌟 1st Runner-Up & Champion Caliber!' : '🎄 Cozy Dorm Door'}`;
+        }
+        function submitDoorDesign() {
+            const count = [doorState.expressSign, doorState.wreath, doorState.parol, doorState.runnerUpRibbon, doorState.lights, doorState.snow].filter(Boolean).length;
+            const pts = 90 + count * 10;
+            playWinChime();
+            launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.3);
+            addScore(1, pts);
+            document.getElementById('doorResultBox').innerHTML = `<span class="text-emerald-800 font-extrabold">🎉 JUDGES' VERDICT: ${pts} Points Awarded! North Pole Express Door Certified!</span>`;
+            speakHost(`Magnificent door design! You earned ${pts} points for the Casa Consuelo North Pole Express competition!`);
+        }
+
+        /* --- GAME 2: 2025-2026 LEGACY & SEASON 17 MEMORY MATCH --- */
+        function renderGame2MemoryMatch(meta) {
+            const pairs = [
+                { id: 'door', icon: '🚪', label: 'North Pole Door' },
+                { id: 'trophy', icon: '🥈', label: '1st Runner-Up' },
+                { id: 'gin', icon: '🌌', label: 'Gin Galaxy' },
+                { id: 'serenade', icon: '🎶', label: 'Voices of Consuelo' },
+                { id: 'star', icon: '⭐', label: 'Growing in Goodness' },
+                { id: 'yearbook', icon: '📸', label: 'Retro Yearbook' }
+            ];
+            const deck = [...pairs, ...pairs].sort(() => Math.random() - 0.5);
+            let flipped = [];
+            let matched = 0;
+            let lock = false;
+
+            openModal({
+                icon: meta.icon,
+                title: `Game #2: ${meta.title}`,
+                subtitle: 'Match all 6 Casa Consuelo 2025–2026 & Season 17 pairs!',
+                gameId: 2,
+                html: `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between text-xs font-bold bg-white p-3 rounded-xl border border-gold/40">
+                            <span>Pairs Matched: <strong id="memMatchCount" class="text-evergreen">0 / 6</strong></span>
+                            <span class="text-berry">Reward: +140 pts</span>
+                        </div>
+                        <div id="memGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
+                    </div>
+                `
+            });
+
+            const grid = document.getElementById('memGrid');
+            deck.forEach((card, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'bubble-target h-24 rounded-2xl bg-evergreen text-goldBright border-2 border-gold flex flex-col items-center justify-center p-2 shadow-md font-bold';
+                btn.innerHTML = `<span class="text-2xl">🎄</span><span class="text-[10px] mt-1">SEASON 17</span>`;
+                btn.onclick = () => {
+                    if (lock || btn.dataset.matched || flipped.includes(btn)) return;
+                    btn.className = 'bubble-target h-24 rounded-2xl bg-white text-evergreen border-2 border-berry flex flex-col items-center justify-center p-2 shadow-md font-bold';
+                    btn.innerHTML = `<span class="text-3xl">${card.icon}</span><span class="text-[10px] mt-1 text-center leading-tight">${card.label}</span>`;
+                    flipped.push({ btn, card });
+
+                    if (flipped.length === 2) {
+                        lock = true;
+                        const [a, b] = flipped;
+                        if (a.card.id === b.card.id) {
+                            a.btn.dataset.matched = '1';
+                            b.btn.dataset.matched = '1';
+                            matched++;
+                            document.getElementById('memMatchCount').textContent = `${matched} / 6`;
+                            flipped = [];
+                            lock = false;
+                            playBubbleSound();
+                            if (matched === 6) {
+                                playWinChime();
+                                launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.35);
+                                addScore(2, 140);
+                                speakHost("Awesome memory! You matched all Casa Consuelo Season 17 cards!");
+                            }
+                        } else {
+                            setTimeout(() => {
+                                [a, b].forEach(item => {
+                                    item.btn.className = 'bubble-target h-24 rounded-2xl bg-evergreen text-goldBright border-2 border-gold flex flex-col items-center justify-center p-2 shadow-md font-bold';
+                                    item.btn.innerHTML = `<span class="text-2xl">🎄</span><span class="text-[10px] mt-1">SEASON 17</span>`;
+                                });
+                                flipped = [];
+                                lock = false;
+                            }, 650);
+                        }
+                    }
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        /* --- GAME 3: PAROL & FAIRY LIGHTS WIRE CIRCUIT --- */
+        function renderGame3ParolCircuit(meta) {
+            // 3x3 pipe grid where solution connects top-left power to bottom-right Parol
+            const tiles = [
+                { rot: 90, type: 'corner-br', target: 0 },
+                { rot: 180, type: 'horiz', target: 0 },
+                { rot: 270, type: 'corner-bl', target: 0 },
+                { rot: 90, type: 'vert', target: 0 },
+                { rot: 180, type: 'star', target: 0 },
+                { rot: 90, type: 'vert', target: 0 },
+                { rot: 0, type: 'corner-tr', target: 0 },
+                { rot: 90, type: 'horiz', target: 0 },
+                { rot: 180, type: 'corner-tl', target: 0 }
+            ];
+
+            function tileSvg(type) {
+                if (type === 'horiz') return `<line x1="0" y1="50" x2="100" y2="50" stroke="#F5C85B" stroke-width="14" stroke-linecap="round"/>`;
+                if (type === 'vert') return `<line x1="50" y1="0" x2="50" y2="100" stroke="#F5C85B" stroke-width="14" stroke-linecap="round"/>`;
+                if (type === 'corner-br') return `<path d="M100,50 L50,50 L50,100" fill="none" stroke="#F5C85B" stroke-width="14" stroke-linecap="round"/>`;
+                if (type === 'corner-bl') return `<path d="M0,50 L50,50 L50,100" fill="none" stroke="#F5C85B" stroke-width="14" stroke-linecap="round"/>`;
+                if (type === 'corner-tr') return `<path d="M50,0 L50,50 L100,50" fill="none" stroke="#F5C85B" stroke-width="14" stroke-linecap="round"/>`;
+                if (type === 'corner-tl') return `<path d="M50,0 L50,50 L0,50" fill="none" stroke="#F5C85B" stroke-width="14" stroke-linecap="round"/>`;
+                return `<circle cx="50" cy="50" r="22" fill="#A62626" stroke="#F5C85B" stroke-width="5"/><text x="50" y="56" text-anchor="middle" font-size="22">⭐</text>`;
+            }
+
+            openModal({
+                icon: meta.icon,
+                title: `Game #3: ${meta.title}`,
+                subtitle: 'Click tiles to rotate the golden fairy-light wires until all 9 align!',
+                gameId: 3,
+                html: `
+                    <div class="flex flex-col items-center space-y-4">
+                        <div class="flex items-center justify-between w-full max-w-md text-xs font-bold bg-white p-3 rounded-xl border border-gold/40">
+                            <span>⚡ Power Source → ⭐ Casa Consuelo Parol</span>
+                            <span id="circuitStatus" class="text-berry">Aligning Wires...</span>
+                        </div>
+                        <div id="circuitGrid" class="grid grid-cols-3 gap-2.5 bg-evergreen p-4 rounded-3xl border-4 border-gold shadow-xl"></div>
+                    </div>
+                `
+            });
+
+            const grid = document.getElementById('circuitGrid');
+            function renderTiles() {
+                grid.innerHTML = '';
+                let solvedCount = 0;
+                tiles.forEach((t, i) => {
+                    const isAligned = (t.rot % 360) === 0 || (t.type === 'horiz' && t.rot % 180 === 0) || (t.type === 'vert' && t.rot % 180 === 0) || t.type === 'star';
+                    if (isAligned) solvedCount++;
+                    const btn = document.createElement('button');
+                    btn.className = `bubble-target w-20 h-20 sm:w-24 sm:h-24 rounded-2xl ${isAligned ? 'bg-evergreenLight ring-2 ring-goldBright' : 'bg-black/40'} flex items-center justify-center`;
+                    btn.innerHTML = `<svg viewBox="0 0 100 100" class="w-16 h-16 transition-transform duration-200" style="transform: rotate(${t.rot}deg)">${tileSvg(t.type)}</svg>`;
+                    btn.onclick = () => {
+                        t.rot = (t.rot + 90) % 360;
+                        renderTiles();
+                    };
+                    grid.appendChild(btn);
+                });
+
+                if (solvedCount === tiles.length) {
+                    document.getElementById('circuitStatus').innerHTML = `<span class="text-emerald-700 font-extrabold">💡 PAROL LIT! +130 pts!</span>`;
+                    playWinChime();
+                    launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.3);
+                    addScore(3, 130);
+                    speakHost("The Casa Consuelo Parol is glowing bright! 130 points earned!");
+                }
+            }
+            renderTiles();
+        }
+
+        /* --- GAME 4: THAT HOLIDAY SPIRIT BARTENDER RUSH (18+ BLUE TAG CHECK) --- */
+        function renderGame4BartenderRush(meta) {
+            let orderIndex = 0;
+            let barScore = 0;
+            const orders = [
+                { dormer: "Cholo Pangilinan", hasBlueTag: true, request: "Gin Galaxy", correct: "Gin Galaxy" },
+                { dormer: "Freshman Dormie (17 y/o)", hasBlueTag: false, request: "Tequila Sunrise", correct: "Lemon Iced Tea" },
+                { dormer: "Mikhaella Q. Ocampo", hasBlueTag: true, request: "Tia Marie Zombie", correct: "Tia Marie Zombie" },
+                { dormer: "Minor Dormer (No Tag)", hasBlueTag: false, request: "Gin Galaxy", correct: "Lemon Iced Tea" },
+                { dormer: "David V. Leviste", hasBlueTag: true, request: "Tequila Sunrise", correct: "Tequila Sunrise" }
+            ];
+
+            openModal({
+                icon: meta.icon,
+                title: `Game #4: ${meta.title}`,
+                subtitle: 'Official Bar Rule: Only 18+ dormies wearing the BLUE TAG may receive alcoholic drinks!',
+                gameId: 4,
+                html: `<div id="barGameContainer" class="space-y-4"></div>`
+            });
+
+            function renderOrder() {
+                const container = document.getElementById('barGameContainer');
+                if (!container) return;
+                if (orderIndex >= orders.length) {
+                    playWinChime();
+                    addScore(4, barScore);
+                    container.innerHTML = `
+                        <div class="text-center p-6 bg-white rounded-2xl border-2 border-gold space-y-3">
+                            <div class="text-4xl">🍸🏆</div>
+                            <h4 class="font-serifTitle font-bold text-xl text-evergreen">Shift Complete! Responsible Bartender Award!</h4>
+                            <p class="text-sm">You enforced the 18+ Blue Tag rule and earned <strong>+${barScore} points</strong>!</p>
+                        </div>
+                    `;
+                    speakHost(`Great bartending! You followed the 18 plus Blue Tag rule and earned ${barScore} points!`);
+                    return;
+                }
+
+                const o = orders[orderIndex];
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-5 border-2 border-berry/40 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-charcoal/70">Customer ${orderIndex + 1} of ${orders.length}</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${o.hasBlueTag ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'}">
+                                ${o.hasBlueTag ? '🔵 WEARING 18+ BLUE TAG' : '⚪ NO BLUE TAG (UNDER 18)'}
+                            </span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-parchmentDark text-center space-y-1">
+                            <p class="font-serifTitle font-bold text-lg text-evergreen">${o.dormer}</p>
+                            <p class="text-sm">Asks for: <strong class="text-berry">"${o.request}"</strong></p>
+                        </div>
+                        <p id="barFeedback" class="text-center text-xs font-bold text-evergreen min-h-[18px]">Select the appropriate drink from That Holiday Spirit Menu:</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <button onclick="serveDrink('Gin Galaxy')" class="bubble-target p-3 rounded-xl bg-indigo-900 text-white font-bold text-xs">🌌 Gin Galaxy<br><span class="text-[10px] opacity-75">(18+ Blue Tag)</span></button>
+                            <button onclick="serveDrink('Tequila Sunrise')" class="bubble-target p-3 rounded-xl bg-orange-600 text-white font-bold text-xs">🌅 Tequila Sunrise<br><span class="text-[10px] opacity-75">(18+ Blue Tag)</span></button>
+                            <button onclick="serveDrink('Tia Marie Zombie')" class="bubble-target p-3 rounded-xl bg-berry text-white font-bold text-xs">🧟 Tia Marie Zombie<br><span class="text-[10px] opacity-75">(18+ Blue Tag)</span></button>
+                            <button onclick="serveDrink('Lemon Iced Tea')" class="bubble-target p-3 rounded-xl bg-amber-400 text-evergreen font-extrabold text-xs">🍋 Lemon Iced Tea<br><span class="text-[10px]">(Non-Alcoholic)</span></button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.serveDrink = function(chosen) {
+                const o = orders[orderIndex];
+                const fb = document.getElementById('barFeedback');
+                if (chosen === o.correct) {
+                    barScore += 30;
+                    fb.innerHTML = `<span class="text-emerald-700">✅ Correct! ${!o.hasBlueTag ? 'Served Lemon Iced Tea because no Blue Tag!' : 'Served ' + chosen + '!'} (+30 pts)</span>`;
+                    playBubbleSound();
+                    setTimeout(() => { orderIndex++; renderOrder(); }, 650);
+                } else {
+                    fb.innerHTML = `<span class="text-berry">❌ Wait! Check the 18+ Blue Tag rule and their order!</span>`;
+                }
+            };
+
+            renderOrder();
+        }
+
+        /* --- GAME 5: SEASON 17 CLASS SUPERLATIVES GUESS WHO? --- */
+        function renderGame5SuperlativesQuiz(meta) {
+            const categories = Object.keys(CASA_DATA.superlatives);
+            const allNames = Array.from(new Set(Object.values(CASA_DATA.superlatives).flat()));
+            let qIdx = 0;
+            let quizPts = 0;
+
+            openModal({
+                icon: meta.icon,
+                title: `Game #5: ${meta.title}`,
+                subtitle: 'Official Casa Consuelo Season 17 Final Nominees Challenge!',
+                gameId: 5,
+                html: `<div id="supQuizBox" class="space-y-4"></div>`
+            });
+
+            function renderQuestion() {
+                const box = document.getElementById('supQuizBox');
+                if (!box) return;
+                if (qIdx >= 5) {
+                    playWinChime();
+                    addScore(5, quizPts);
+                    box.innerHTML = `
+                        <div class="text-center p-6 bg-white rounded-2xl border-2 border-gold space-y-2">
+                            <div class="text-4xl">👑🎉</div>
+                            <h4 class="font-serifTitle font-bold text-xl text-evergreen">Season 17 Superlatives Expert!</h4>
+                            <p class="text-sm">You scored <strong>+${quizPts} points</strong> celebrating our Casa Consuelo nominees!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const cat = categories[Math.floor(Math.random() * categories.length)];
+                const validPool = CASA_DATA.superlatives[cat];
+                const correctName = validPool[Math.floor(Math.random() * validPool.length)];
+                const distractors = allNames.filter(n => !validPool.includes(n)).sort(() => Math.random() - 0.5).slice(0, 3);
+                const choices = [correctName, ...distractors].sort(() => Math.random() - 0.5);
+
+                box.innerHTML = `
+                    <div class="bg-white rounded-2xl p-5 border-2 border-gold space-y-4">
+                        <div class="flex justify-between text-xs font-bold text-evergreen">
+                            <span>Question ${qIdx + 1} / 5</span>
+                            <span>Score: ${quizPts} pts</span>
+                        </div>
+                        <div class="text-center p-4 rounded-xl bg-evergreen text-parchment space-y-1">
+                            <p class="text-xs uppercase tracking-wider text-goldBright">Season 17 Final Nominees</p>
+                            <h4 class="font-serifTitle text-xl font-bold">Who is an official finalist for "${cat}"?</h4>
+                        </div>
+                        <div id="supFeedback" class="text-center text-xs font-bold min-h-[18px]"></div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${choices.map(c => `
+                                <button onclick="checkSupAnswer('${c.replace(/'/g, "\\'")}', '${correctName.replace(/'/g, "\\'")}')" class="bubble-target p-3 rounded-xl bg-parchmentDark hover:bg-gold/30 border border-gold/50 font-bold text-xs sm:text-sm text-evergreen">
+                                    🌟 ${c}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.checkSupAnswer = function(picked, correct) {
+                const fb = document.getElementById('supFeedback');
+                if (picked === correct) {
+                    quizPts += 35;
+                    fb.innerHTML = `<span class="text-emerald-700">🎉 Spot on! ${correct} is a Season 17 finalist! (+35 pts)</span>`;
+                    playBubbleSound();
+                    setTimeout(() => { qIdx++; renderQuestion(); }, 650);
+                } else {
+                    fb.innerHTML = `<span class="text-berry">❌ Not quite! It was ${correct}. Next question...</span>`;
+                    setTimeout(() => { qIdx++; renderQuestion(); }, 850);
+                }
+            };
+
+            renderQuestion();
+        }
+
+        /* --- GAME 6: VOICES OF CONSUELO RHYTHM CAROLER --- */
+        function renderGame6RhythmCaroler(meta) {
+            openModal({
+                icon: meta.icon,
+                title: `Game #6: ${meta.title}`,
+                subtitle: 'Christmas Serenade for a Cause • Tap lanes 1–4 as the golden carol notes cross the bar!',
+                gameId: 6,
+                html: `
+                    <div class="space-y-3 text-center">
+                        <div class="flex justify-between items-center bg-white px-4 py-2 rounded-xl border border-gold/40 text-xs font-bold">
+                            <span>🎵 Song: "Voices of Consuelo Serenade"</span>
+                            <span>Hits: <strong id="rhythmScore" class="text-evergreen">0</strong> / 12</span>
+                        </div>
+                        <canvas id="rhythmCanvas" class="w-full h-64 bg-evergreen rounded-2xl border-2 border-gold mx-auto"></canvas>
+                        <div class="grid grid-cols-4 gap-2 max-w-md mx-auto">
+                            <button onclick="hitRhythmLane(0)" class="bubble-target py-3 rounded-xl bg-berry text-white font-extrabold text-sm shadow">🎶 1</button>
+                            <button onclick="hitRhythmLane(1)" class="bubble-target py-3 rounded-xl bg-gold text-evergreen font-extrabold text-sm shadow">🔔 2</button>
+                            <button onclick="hitRhythmLane(2)" class="bubble-target py-3 rounded-xl bg-emerald-600 text-white font-extrabold text-sm shadow">⭐ 3</button>
+                            <button onclick="hitRhythmLane(3)" class="bubble-target py-3 rounded-xl bg-sky-600 text-white font-extrabold text-sm shadow">🎄 4</button>
+                        </div>
+                    </div>
+                `
+            });
+
+            const canvas = document.getElementById('rhythmCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth || 560;
+            canvas.height = 256;
+
+            let notes = [];
+            let hits = 0;
+            let frame = 0;
+            const freqs = [523.25, 587.33, 659.25, 783.99];
+
+            window.hitRhythmLane = function(lane) {
+                const targetY = canvas.height - 42;
+                const idx = notes.findIndex(n => n.lane === lane && Math.abs(n.y - targetY) < 38);
+                if (idx !== -1) {
+                    notes.splice(idx, 1);
+                    hits++;
+                    document.getElementById('rhythmScore').textContent = hits;
+                    const ac = ensureAudio();
+                    if (ac) {
+                        const osc = ac.createOscillator();
+                        const g = ac.createGain();
+                        osc.frequency.value = freqs[lane];
+                        g.gain.setValueAtTime(0.15, ac.currentTime);
+                        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.25);
+                        osc.connect(g); g.connect(ac.destination);
+                        osc.start(); osc.stop(ac.currentTime + 0.26);
+                    }
+                    if (hits >= 12) {
+                        clearActiveGameLoops();
+                        playWinChime();
+                        addScore(6, 150);
+                        speakHost("Encore! Voices of Consuelo applauds your 150 point performance!");
+                    }
+                }
+            };
+
+            function loop() {
+                frame++;
+                if (frame % 36 === 0 && hits < 12) {
+                    notes.push({ lane: Math.floor(Math.random() * 4), y: -15 });
+                }
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const laneW = canvas.width / 4;
+
+                // Draw lanes & target bar
+                for (let l = 0; l < 4; l++) {
+                    ctx.strokeStyle = 'rgba(200,155,60,0.25)';
+                    ctx.strokeRect(l * laneW, 0, laneW, canvas.height);
+                }
+                ctx.fillStyle = 'rgba(245, 200, 91, 0.3)';
+                ctx.fillRect(0, canvas.height - 56, canvas.width, 28);
+
+                for (let i = notes.length - 1; i >= 0; i--) {
+                    const n = notes[i];
+                    n.y += 3.2;
+                    ctx.fillStyle = '#F5C85B';
+                    ctx.beginPath();
+                    ctx.arc(n.lane * laneW + laneW / 2, n.y, 16, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#183A2B';
+                    ctx.font = 'bold 14px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('♪', n.lane * laneW + laneW / 2, n.y + 5);
+                    if (n.y > canvas.height + 20) notes.splice(i, 1);
+                }
+
+                if (hits < 12) {
+                    activeGameLoop = requestAnimationFrame(loop);
+                } else {
+                    ctx.fillStyle = '#F5C85B';
+                    ctx.font = 'bold 22px serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('🎶 BRAVO! +150 PTS AWARDED! 🎶', canvas.width / 2, canvas.height / 2);
+                }
+            }
+            loop();
+        }
+
+        /* --- GAME 7: DOOR ORNAMENT & TROPHY CATCHER --- */
+        function renderGame7OrnamentCatcher(meta) {
+            openModal({
+                icon: meta.icon,
+                title: `Game #7: ${meta.title}`,
+                subtitle: 'Move mouse/finger over the arena to catch 🥈 trophies & ⭐ stars, dodge 💣 bombs!',
+                gameId: 7,
+                html: `
+                    <div class="space-y-2 text-center">
+                        <div class="flex justify-between text-xs font-bold bg-white px-4 py-2 rounded-xl border border-gold/40">
+                            <span>Caught: <strong id="catchScore" class="text-evergreen">0</strong> / 100 pts</span>
+                            <span class="text-berry">Move cursor or drag inside canvas!</span>
+                        </div>
+                        <canvas id="catchCanvas" class="w-full h-72 bg-gradient-to-b from-[#0F241B] to-evergreen rounded-2xl border-2 border-gold cursor-none"></canvas>
+                    </div>
+                `
+            });
+
+            const canvas = document.getElementById('catchCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth || 560;
+            canvas.height = 288;
+
+            let basketX = canvas.width / 2;
+            let items = [];
+            let pts = 0;
+            let frame = 0;
+
+            canvas.addEventListener('mousemove', (e) => {
+                const r = canvas.getBoundingClientRect();
+                basketX = ((e.clientX - r.left) / r.width) * canvas.width;
+            });
+            canvas.addEventListener('touchmove', (e) => {
+                if (e.touches[0]) {
+                    const r = canvas.getBoundingClientRect();
+                    basketX = ((e.touches[0].clientX - r.left) / r.width) * canvas.width;
+                }
+            }, { passive: true });
+
+            function loop() {
+                frame++;
+                if (frame % 26 === 0 && pts < 100) {
+                    const isBomb = Math.random() < 0.24;
+                    items.push({
+                        x: 25 + Math.random() * (canvas.width - 50),
+                        y: -20,
+                        vy: 3 + Math.random() * 2.5,
+                        icon: isBomb ? '💣' : (Math.random() > 0.5 ? '🥈' : '⭐'),
+                        isBomb
+                    });
+                }
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Draw Stocking Catcher
+                ctx.font = '38px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('🧦', basketX, canvas.height - 16);
+
+                for (let i = items.length - 1; i >= 0; i--) {
+                    const it = items[i];
+                    it.y += it.vy;
+                    ctx.font = '26px sans-serif';
+                    ctx.fillText(it.icon, it.x, it.y);
+
+                    if (Math.abs(it.x - basketX) < 36 && Math.abs(it.y - (canvas.height - 28)) < 28) {
+                        if (it.isBomb) {
+                            pts = Math.max(0, pts - 15);
+                            playBombExplosionSound();
+                        } else {
+                            pts += 15;
+                            playBubbleSound();
+                        }
+                        document.getElementById('catchScore').textContent = Math.min(100, pts);
+                        items.splice(i, 1);
+                        continue;
+                    }
+                    if (it.y > canvas.height + 20) items.splice(i, 1);
+                }
+
+                if (pts < 100) {
+                    activeGameLoop = requestAnimationFrame(loop);
+                } else {
+                    playWinChime();
+                    addScore(7, 140);
+                    ctx.fillStyle = '#F5C85B';
+                    ctx.font = 'bold 22px serif';
+                    ctx.fillText('🧦 STOCKING FULL! +140 PTS! 🧦', canvas.width / 2, canvas.height / 2);
+                }
+            }
+            loop();
+        }
+
+        /* --- GAME 8: GROWING IN GOODNESS VIRTUE WORD SCRAMBLE --- */
+        function renderGame8WordScramble(meta) {
+            const words = [
+                { word: "GOODNESS", hint: "2026 Theme: Growing in ________" },
+                { word: "CONSUELO", hint: "Our beloved dormitory home: Casa ________" },
+                { word: "EXPRESS", hint: "Door Decorating Theme: North Pole ________" },
+                { word: "GALAXY", hint: "18+ Blue Tag Cocktail: Gin ________" }
+            ];
+            let idx = 0;
+
+            openModal({
+                icon: meta.icon,
+                title: `Game #8: ${meta.title}`,
+                subtitle: 'Unscramble the Season 17 Christmas keywords!',
+                gameId: 8,
+                html: `<div id="scrambleBox" class="space-y-4"></div>`
+            });
+
+            function renderWord() {
+                const box = document.getElementById('scrambleBox');
+                if (!box) return;
+                if (idx >= words.length) {
+                    playWinChime();
+                    addScore(8, 135);
+                    box.innerHTML = `<div class="text-center p-6 bg-white rounded-2xl border-2 border-gold"><h4 class="font-serifTitle font-bold text-xl text-evergreen">🎉 All 4 Virtues Unscrambled! +135 Points!</h4></div>`;
+                    return;
+                }
+                const current = words[idx];
+                const scrambled = current.word.split('').sort(() => Math.random() - 0.5).join(' ');
+                box.innerHTML = `
+                    <div class="bg-white p-5 rounded-2xl border-2 border-gold text-center space-y-3">
+                        <p class="text-xs font-bold text-berry">Word ${idx + 1} of ${words.length}</p>
+                        <p class="text-xs text-charcoal/80">Hint: <strong>${current.hint}</strong></p>
+                        <div class="py-3 px-4 rounded-xl bg-evergreen text-goldBright font-display text-2xl font-extrabold tracking-widest">
+                            ${scrambled}
+                        </div>
+                        <div class="flex gap-2 max-w-sm mx-auto">
+                            <input id="scrambleInput" type="text" placeholder="Type answer..." class="flex-1 px-3 py-2 rounded-xl border-2 border-evergreen/30 uppercase font-bold text-center text-sm focus:outline-none focus:border-gold"/>
+                            <button onclick="checkScramble('${current.word}')" class="bubble-target px-4 py-2 rounded-xl bg-evergreen text-goldBright font-bold text-xs">Check</button>
+                        </div>
+                        <p id="scrambleFb" class="text-xs font-bold min-h-[16px]"></p>
+                    </div>
+                `;
+            }
+
+            window.checkScramble = function(target) {
+                const val = (document.getElementById('scrambleInput').value || '').trim().toUpperCase();
+                if (val === target) {
+                    playBubbleSound();
+                    idx++;
+                    renderWord();
+                } else {
+                    document.getElementById('scrambleFb').innerHTML = `<span class="text-berry">Try again! Look closely at the hint.</span>`;
+                }
+            };
+
+            renderWord();
+        }
+
+        /* --- GAME 9: SPOT THE DOOR DECOR ODD-ONE-OUT --- */
+        function renderGame9SpotDifference(meta) {
+            const rounds = [
+                { main: '🚪', odd: '🪟', label: 'Find the window hiding among the North Pole Express doors!' },
+                { main: '🥈', odd: '🥇', label: 'Spot the Gold Medal among our 1st Runner-Up Silver Medals!' },
+                { main: '🎄', odd: '🌵', label: 'Spot the desert cactus sneaking into the Christmas forest!' }
+            ];
+            let rIdx = 0;
+
+            openModal({
+                icon: meta.icon,
+                title: `Game #9: ${meta.title}`,
+                subtitle: 'Eagle-Eye Inspection for the Casa Consuelo Door Judges!',
+                gameId: 9,
+                html: `<div id="oddOneBox" class="space-y-4"></div>`
+            });
+
+            function renderOddRound() {
+                const box = document.getElementById('oddOneBox');
+                if (!box) return;
+                if (rIdx >= rounds.length) {
+                    playWinChime();
+                    addScore(9, 125);
+                    box.innerHTML = `<div class="text-center p-6 bg-white rounded-2xl border-2 border-gold"><h4 class="font-serifTitle font-bold text-xl text-evergreen">🔍 Certified Door Inspector! +125 Points!</h4></div>`;
+                    return;
+                }
+                const r = rounds[rIdx];
+                const oddPos = Math.floor(Math.random() * 16);
+                let gridHtml = '';
+                for (let i = 0; i < 16; i++) {
+                    const isOdd = i === oddPos;
+                    gridHtml += `<button onclick="${isOdd ? 'nextOddRound()' : 'playBubbleSound()'}" class="bubble-target h-14 sm:h-16 rounded-xl bg-parchmentDark hover:bg-gold/30 border border-gold/40 text-2xl sm:text-3xl flex items-center justify-center">${isOdd ? r.odd : r.main}</button>`;
+                }
+                box.innerHTML = `
+                    <div class="bg-white p-4 rounded-2xl border-2 border-gold space-y-3 text-center">
+                        <p class="text-xs font-bold text-berry">Inspection Round ${rIdx + 1} / ${rounds.length}</p>
+                        <p class="text-sm font-bold text-evergreen">${r.label}</p>
+                        <div class="grid grid-cols-4 gap-2 max-w-md mx-auto">${gridHtml}</div>
+                    </div>
+                `;
+            }
+
+            window.nextOddRound = function() {
+                playBubbleSound();
+                rIdx++;
+                renderOddRound();
+            };
+
+            renderOddRound();
+        }
+
+        /* --- GAME 10: 1ST RUNNER-UP FIREWORKS & LUSIS FINALE --- */
+        function renderGame10FireworksFinale(meta) {
+            let bursts = 0;
+            openModal({
+                icon: meta.icon,
+                title: `Game #10: ${meta.title}`,
+                subtitle: 'Click the night sky targets to launch 10 grand finale rockets over Casa Consuelo!',
+                gameId: 10,
+                html: `
+                    <div class="space-y-3 text-center">
+                        <div class="flex justify-between items-center bg-white px-4 py-2 rounded-xl border border-gold/40 text-xs font-bold">
+                            <span>🎆 Rockets Launched: <strong id="finaleCount" class="text-berry">0</strong> / 10</span>
+                            <span>Grand Reward: +200 pts</span>
+                        </div>
+                        <div id="finaleSky" onclick="triggerFinaleRocket(event)" class="relative w-full h-64 rounded-2xl bg-gradient-to-b from-[#090D16] via-[#183A2B] to-[#0F241B] border-2 border-gold overflow-hidden cursor-crosshair flex flex-col items-center justify-center text-parchment p-4">
+                            <p class="font-display text-lg sm:text-2xl font-extrabold text-goldBright pointer-events-none">CLICK ANYWHERE IN THE SKY!</p>
+                            <p class="text-xs text-parchment/80 pointer-events-none">Celebrate Casa Consuelo 2025–2026 1st Runner-Up & Season 17!</p>
+                            <div id="finaleBadge" class="hidden mt-3 px-4 py-2 rounded-xl bg-gold text-evergreen font-extrabold text-xs shadow-lg">
+                                🏆 GRAND FINALE COMPLETE! +200 POINTS!
+                            </div>
+                        </div>
+                    </div>
+                `
+            });
+
+            window.triggerFinaleRocket = function(e) {
+                launchFirework(e.clientX, e.clientY);
+                spawnLusisSparks(e.clientX, e.clientY, 18);
+                bursts++;
+                const el = document.getElementById('finaleCount');
+                if (el) el.textContent = Math.min(10, bursts);
+                if (bursts === 10) {
+                    playWinChime();
+                    addScore(10, 200);
+                    const badge = document.getElementById('finaleBadge');
+                    if (badge) badge.classList.remove('hidden');
+                    speakHost("Happy Christmas 2026 Casa Consuelo! You completed the Grand Finale Fireworks show!");
+                }
+            };
+        }
+
+        /* =========================================================================
+           10. 360° VR DORM HALLWAY & DOOR GALLERY (THREE.JS WEBGL)
+           ========================================================================= */
+        let vrInitialized = false;
+        let vrScene, vrCamera, vrRenderer, vrRaycaster, vrMouse;
+        let vrDoorMeshes = [];
+        let vrYaw = 0, vrPitch = 0, vrPosZ = 8;
+        let isDraggingVr = false, prevVrX = 0, prevVrY = 0;
+        let vrAutoRotate = false;
+
+        function switchView(view) {
+            const hub = document.getElementById('hubView');
+            const vr = document.getElementById('vrView');
+            const navHub = document.getElementById('navHubBtn');
+            const navVr = document.getElementById('navVrBtn');
+
+            if (view === 'vr') {
+                hub.classList.add('hidden');
+                vr.classList.remove('hidden');
+                navVr.className = 'bubble-target px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gold text-evergreen shadow';
+                navHub.className = 'bubble-target px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-evergreenLight text-parchment border border-gold/40';
+                initVrHallway();
+                speakHost("Welcome to the 360 degree Virtual Reality Casa Consuelo Dormitory Hallway! Drag to look around and click any decorated Christmas door!");
+            } else {
+                vr.classList.add('hidden');
+                hub.classList.remove('hidden');
+                navHub.className = 'bubble-target px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gold text-evergreen shadow';
+                navVr.className = 'bubble-target px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-evergreenLight text-parchment border border-gold/40';
+            }
+        }
+
+        function createDoorTexture(gameObj, index) {
+            const c = document.createElement('canvas');
+            c.width = 256;
+            c.height = 512;
+            const ctx = c.getContext('2d');
+
+            // Wood / Festive Door Background
+            const bgColors = ['#183A2B', '#8B1E1E', '#1E3A8A', '#14532D', '#7F1D1D'];
+            ctx.fillStyle = bgColors[index % bgColors.length];
+            ctx.fillRect(0, 0, 256, 512);
+
+            // Gold Border
+            ctx.strokeStyle = '#F5C85B';
+            ctx.lineWidth = 14;
+            ctx.strokeRect(10, 10, 236, 492);
+
+            // Top Banner
+            ctx.fillStyle = '#F5C85B';
+            ctx.fillRect(28, 28, 200, 44);
+            ctx.fillStyle = '#183A2B';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`DOOR #${gameObj.id} • SEASON 17`, 128, 56);
+
+            // Wreath & Icon
+            ctx.beginPath();
+            ctx.arc(128, 175, 62, 0, Math.PI * 2);
+            ctx.strokeStyle = '#22C55E';
+            ctx.lineWidth = 16;
+            ctx.stroke();
+
+            ctx.font = '64px sans-serif';
+            ctx.fillText(gameObj.icon, 128, 198);
+
+            // Game Title
+            ctx.fillStyle = '#FFFBEB';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText(gameObj.title.slice(0, 18), 128, 290);
+
+            // 1st Runner-Up Ribbon
+            ctx.fillStyle = '#A62626';
+            ctx.fillRect(26, 330, 204, 54);
+            ctx.fillStyle = '#FDE047';
+            ctx.font = 'bold 14px sans-serif';
+            ctx.fillText('🥈 1ST RUNNER-UP LEGACY', 128, 353);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '13px sans-serif';
+            ctx.fillText('CLICK DOOR TO PLAY', 128, 373);
+
+            const tex = new THREE.CanvasTexture(c);
+            return tex;
+        }
+
+        function initVrHallway() {
+            const container = document.getElementById('vrContainer');
+            if (!vrInitialized && typeof THREE !== 'undefined') {
+                vrInitialized = true;
+                vrScene = new THREE.Scene();
+                vrScene.background = new THREE.Color(0x0b1913);
+                vrScene.fog = new THREE.FogExp2(0x0b1913, 0.035);
+
+                vrCamera = new THREE.PerspectiveCamera(72, container.clientWidth / container.clientHeight, 0.1, 100);
+                vrCamera.position.set(0, 1.7, vrPosZ);
+
+                vrRenderer = new THREE.WebGLRenderer({ antialias: true });
+                vrRenderer.setSize(container.clientWidth, container.clientHeight);
+                container.appendChild(vrRenderer.domElement);
+
+                // Warm Festive Lighting
+                const ambient = new THREE.AmbientLight(0xfff3d1, 0.85);
+                vrScene.add(ambient);
+
+                const goldLight1 = new THREE.PointLight(0xf5c85b, 1.6, 25);
+                goldLight1.position.set(0, 3.6, 5);
+                vrScene.add(goldLight1);
+
+                const goldLight2 = new THREE.PointLight(0xff6b6b, 1.4, 25);
+                goldLight2.position.set(0, 3.6, -8);
+                vrScene.add(goldLight2);
+
+                // Hallway Floor, Ceiling & Walls
+                const floorMat = new THREE.MeshStandardMaterial({ color: 0x2b1d16, roughness: 0.6 });
+                const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 36), floorMat);
+                floor.rotation.x = -Math.PI / 2;
+                floor.position.z = -4;
+                vrScene.add(floor);
+
+                // Red Carpet Runner down the Dorm Hallway
+                const carpetMat = new THREE.MeshStandardMaterial({ color: 0x8b1e1e, roughness: 0.8 });
+                const carpet = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 35), carpetMat);
+                carpet.rotation.x = -Math.PI / 2;
+                carpet.position.set(0, 0.01, -4);
+                vrScene.add(carpet);
+
+                const wallMat = new THREE.MeshStandardMaterial({ color: 0xede4d1, roughness: 0.85 });
+                const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(36, 4.5), wallMat);
+                leftWall.rotation.y = Math.PI / 2;
+                leftWall.position.set(-4, 2.25, -4);
+                vrScene.add(leftWall);
+
+                const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(36, 4.5), wallMat);
+                rightWall.rotation.y = -Math.PI / 2;
+                rightWall.position.set(4, 2.25, -4);
+                vrScene.add(rightWall);
+
+                const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(8, 36), new THREE.MeshStandardMaterial({ color: 0x183a2b }));
+                ceiling.rotation.x = Math.PI / 2;
+                ceiling.position.set(0, 4.5, -4);
+                vrScene.add(ceiling);
+
+                // Place 10 Decorated Dorm Doors (5 on Left Wall, 5 on Right Wall)
+                vrDoorMeshes = [];
+                GAMES_LIST.forEach((game, idx) => {
+                    const isLeft = idx % 2 === 0;
+                    const row = Math.floor(idx / 2);
+                    const zPos = 6 - row * 5.2;
+                    const doorGeo = new THREE.BoxGeometry(0.18, 2.8, 1.45);
+                    const doorMat = new THREE.MeshStandardMaterial({ map: createDoorTexture(game, idx) });
+                    const doorMesh = new THREE.Mesh(doorGeo, doorMat);
+                    doorMesh.position.set(isLeft ? -3.88 : 3.88, 1.45, zPos);
+                    doorMesh.userData = { game };
+                    vrScene.add(doorMesh);
+                    vrDoorMeshes.push(doorMesh);
+
+                    // Glowing Fairy Light Bulb above each door
+                    const bulb = new THREE.Mesh(
+                        new THREE.SphereGeometry(0.14, 12, 12),
+                        new THREE.MeshBasicMaterial({ color: isLeft ? 0xf5c85b : 0x38bdf8 })
+                    );
+                    bulb.position.set(isLeft ? -3.6 : 3.6, 3.15, zPos);
+                    vrScene.add(bulb);
+                });
+
+                // Floating Snow / Lusis Sparkles inside VR Hallway
+                const snowGeo = new THREE.BufferGeometry();
+                const snowCount = 260;
+                const snowPos = new Float32Array(snowCount * 3);
+                for (let i = 0; i < snowCount * 3; i += 3) {
+                    snowPos[i] = (Math.random() - 0.5) * 7.2;
+                    snowPos[i + 1] = Math.random() * 4.2;
+                    snowPos[i + 2] = 10 - Math.random() * 30;
+                }
+                snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+                const snowPoints = new THREE.Points(
+                    snowGeo,
+                    new THREE.PointsMaterial({ color: 0xfff8dc, size: 0.08 })
+                );
+                vrScene.add(snowPoints);
+
+                vrRaycaster = new THREE.Raycaster();
+                vrMouse = new THREE.Vector2();
+
+                // Mouse & Touch Look-Around Controls
+                const dom = vrRenderer.domElement;
+                dom.addEventListener('mousedown', (e) => {
+                    isDraggingVr = true;
+                    prevVrX = e.clientX;
+                    prevVrY = e.clientY;
+                });
+                window.addEventListener('mouseup', () => { isDraggingVr = false; });
+                dom.addEventListener('mousemove', (e) => {
+                    const rect = dom.getBoundingClientRect();
+                    vrMouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                    vrMouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+                    if (isDraggingVr) {
+                        vrYaw -= (e.clientX - prevVrX) * 0.0055;
+                        vrPitch = Math.max(-0.65, Math.min(0.65, vrPitch - (e.clientY - prevVrY) * 0.0045));
+                        prevVrX = e.clientX;
+                        prevVrY = e.clientY;
+                    }
+                });
+
+                dom.addEventListener('touchstart', (e) => {
+                    if (e.touches[0]) {
+                        isDraggingVr = true;
+                        prevVrX = e.touches[0].clientX;
+                        prevVrY = e.touches[0].clientY;
+                    }
+                }, { passive: true });
+                dom.addEventListener('touchend', () => { isDraggingVr = false; });
+                dom.addEventListener('touchmove', (e) => {
+                    if (isDraggingVr && e.touches[0]) {
+                        vrYaw -= (e.touches[0].clientX - prevVrX) * 0.0065;
+                        vrPitch = Math.max(-0.65, Math.min(0.65, vrPitch - (e.touches[0].clientY - prevVrY) * 0.005));
+                        prevVrX = e.touches[0].clientX;
+                        prevVrY = e.touches[0].clientY;
+                    }
+                }, { passive: true });
+
+                // Click 3D Door to launch its game
+                dom.addEventListener('click', (e) => {
+                    const rect = dom.getBoundingClientRect();
+                    vrMouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                    vrMouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                    vrRaycaster.setFromCamera(vrMouse, vrCamera);
+                    const hits = vrRaycaster.intersectObjects(vrDoorMeshes);
+                    if (hits.length > 0 && hits[0].object.userData.game) {
+                        launchGame(hits[0].object.userData.game.id);
+                    }
+                });
+
+                // Render Quick Teleport Door Buttons below VR viewport
+                document.getElementById('vrDoorButtons').innerHTML = GAMES_LIST.map(g => `
+                    <button onclick="launchGame(${g.id})" class="bubble-target py-2 px-2.5 rounded-xl bg-parchment text-evergreen font-bold text-[11px] border border-gold text-left truncate">
+                        🚪 #${g.id} ${g.title}
+                    </button>
+                `).join('');
+
+                // VR Animation Loop
+                function animateVr() {
+                    requestAnimationFrame(animateVr);
+                    if (document.getElementById('vrView').classList.contains('hidden')) return;
+
+                    if (vrAutoRotate && !isDraggingVr) {
+                        vrYaw += 0.004;
+                    }
+
+                    vrCamera.position.z = vrPosZ;
+                    const lookX = Math.sin(vrYaw) * Math.cos(vrPitch);
+                    const lookY = Math.sin(vrPitch);
+                    const lookZ = -Math.cos(vrYaw) * Math.cos(vrPitch);
+                    vrCamera.lookAt(
+                        vrCamera.position.x + lookX,
+                        vrCamera.position.y + lookY,
+                        vrCamera.position.z + lookZ
+                    );
+
+                    // Hover highlight on 3D Doors
+                    vrRaycaster.setFromCamera(vrMouse, vrCamera);
+                    const hits = vrRaycaster.intersectObjects(vrDoorMeshes);
+                    const tag = document.getElementById('vrHoveredDoorTag');
+                    if (hits.length > 0) {
+                        const g = hits[0].object.userData.game;
+                        tag.textContent = `🚪 Door #${g.id}: ${g.title} — Click to Enter!`;
+                        tag.classList.remove('hidden');
+                    } else {
+                        tag.classList.add('hidden');
+                    }
+
+                    // Gentle snow fall
+                    const posArr = snowPoints.geometry.attributes.position.array;
+                    for (let i = 1; i < posArr.length; i += 3) {
+                        posArr[i] -= 0.012;
+                        if (posArr[i] < 0) posArr[i] = 4.2;
+                    }
+                    snowPoints.geometry.attributes.position.needsUpdate = true;
+
+                    vrRenderer.render(vrScene, vrCamera);
+                }
+                animateVr();
+            }
+
+            if (vrRenderer && container) {
+                vrRenderer.setSize(container.clientWidth, container.clientHeight);
+                vrCamera.aspect = container.clientWidth / container.clientHeight;
+                vrCamera.updateProjectionMatrix();
+            }
+        }
+
+        function vrMove(deltaZ) {
+            vrPosZ = Math.max(-16, Math.min(9, vrPosZ + deltaZ));
+        }
+
+        function toggleVrAutoRotate() {
+            vrAutoRotate = !vrAutoRotate;
+            document.getElementById('vrAutoBtn').textContent = `🔄 Auto-Pan: ${vrAutoRotate ? 'ON' : 'OFF'}`;
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (document.getElementById('vrView').classList.contains('hidden')) return;
+            if (e.key === 'w' || e.key === 'W' || e.key === 'ArrowUp') vrMove(-1.2);
+            if (e.key === 's' || e.key === 'S' || e.key === 'ArrowDown') vrMove(1.2);
+            if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft') vrYaw += 0.12;
+            if (e.key === 'd' || e.key === 'D' || e.key === 'ArrowRight') vrYaw -= 0.12;
+        });
+
+        /* =========================================================================
+           11. INITIALIZATION ON WINDOW LOAD
+           ========================================================================= */
+        window.onload = function () {
+            renderGamesGrid();
+            // Launch a celebratory welcome firework burst
+            setTimeout(() => {
+                explodeFirework(window.innerWidth * 0.25, window.innerHeight * 0.28, '#F5C85B');
+                explodeFirework(window.innerWidth * 0.75, window.innerHeight * 0.25, '#EF4444');
+                spawnBubbleBurst(window.innerWidth * 0.5, window.innerHeight * 0.4, 18);
+            }, 400);
+        };
+    </script>
+</body>
+</html>
